@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>역노화연구소 · longevity.kr</title>
+<meta name="description" content="과학 기반 롱제비티 · 역노화 연구 & 커뮤니티. 당근 카페, 유튜브, 인스타그램, 틱톡, X를 한곳에서.">
+<meta name="theme-color" content="#0F3D2E">
+<link rel="canonical" href="https://longevity.kr/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="역노화연구소">
+<meta property="og:title" content="역노화연구소 · longevity.kr">
+<meta property="og:description" content="과학 기반 롱제비티 · 역노화 연구 & 커뮤니티. 당근 카페, 유튜브, 인스타그램, 틱톡, X를 한곳에서.">
+<meta property="og:url" content="https://longevity.kr/">
+<meta property="og:image" content="https://longevity.kr/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="역노화연구소 · longevity.kr">
+<meta name="twitter:description" content="과학 기반 롱제비티 · 역노화 연구 & 커뮤니티">
+<meta name="twitter:image" content="https://longevity.kr/og.png">
+
+<link rel="icon" href="profile.png" type="image/png">
+<link rel="apple-touch-icon" href="profile.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
+<style>
+  :root{
+    --green-900:#0B3125;
+    --green-800:#0F3D2E;
+    --green-700:#14533C;
+    --green-500:#1F7A56;
+    --green-100:#E7F0EA;
+    --ivory:#F8FAF8;
+    --white:#FFFFFF;
+    --ink:#123225;
+    --muted:#5F7168;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+    color:var(--ivory);
+    background:var(--green-800);
+    background-image:
+      radial-gradient(120% 60% at 50% 0%, #17604699 0%, #17604600 62%),
+      linear-gradient(180deg, var(--green-900) 0%, var(--green-800) 42%, var(--green-700) 100%);
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+    min-height:100dvh;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  .wrap{
+    width:100%;
+    max-width:460px;
+    margin:0 auto;
+    padding:calc(48px + env(safe-area-inset-top)) 22px calc(28px + env(safe-area-inset-bottom));
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+
+  /* ── header ── */
+  header{display:flex;flex-direction:column;align-items:center;text-align:center}
+  .avatar{
+    width:104px;height:104px;border-radius:50%;
+    object-fit:cover;display:block;
+    border:3px solid #FFFFFF1F;
+    box-shadow:0 10px 28px #04170F66, 0 0 0 6px #FFFFFF12;
+    background:var(--green-900);
+  }
+  h1{
+    margin:18px 0 0;
+    font-size:23px;
+    font-weight:700;
+    letter-spacing:-0.02em;
+    line-height:1.3;
+  }
+  .tagline{
+    margin:8px 0 0;
+    font-size:13.5px;
+    font-weight:450;
+    line-height:1.55;
+    color:#DDE9E1C7;
+    letter-spacing:-0.01em;
+  }
+  .rule{
+    width:34px;height:2px;border-radius:2px;
+    background:#FFFFFF2E;
+    margin:22px 0 0;
+  }
+
+  /* ── links ── */
+  nav{
+    width:100%;
+    margin-top:26px;
+    display:flex;
+    flex-direction:column;
+    gap:11px;
+  }
+  .link{
+    display:flex;
+    align-items:center;
+    gap:13px;
+    width:100%;
+    padding:13px 15px;
+    border-radius:16px;
+    background:var(--white);
+    color:var(--ink);
+    text-decoration:none;
+    box-shadow:0 2px 0 #0A2A1E14, 0 10px 24px #04170F2E;
+    transform:translateZ(0);
+    transition:transform .16s ease, box-shadow .16s ease, background .16s ease;
+  }
+  .link:active{transform:scale(.977);box-shadow:0 1px 0 #0A2A1E14, 0 4px 12px #04170F26}
+  @media (hover:hover){
+    .link:hover{transform:translateY(-2px);box-shadow:0 2px 0 #0A2A1E14, 0 14px 30px #04170F3D}
+  }
+  .badge{
+    flex:0 0 auto;
+    width:42px;height:42px;border-radius:13px;
+    background:var(--green-100);
+    display:flex;align-items:center;justify-content:center;
+    font-size:20px;line-height:1;
+  }
+  .label{flex:1 1 auto;min-width:0}
+  .name{
+    display:block;
+    font-size:15px;font-weight:650;letter-spacing:-0.015em;
+    color:var(--ink);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .handle{
+    display:block;
+    margin-top:2px;
+    font-size:12.5px;font-weight:450;letter-spacing:-0.005em;
+    color:var(--muted);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .chev{
+    flex:0 0 auto;
+    color:#A9BBB1;
+    display:flex;align-items:center;
+  }
+  .chev svg{display:block}
+
+  /* featured: 당근 카페 */
+  .link.featured{
+    background:linear-gradient(135deg,#FF7A45 0%,#F2632F 100%);
+    color:#FFFFFF;
+    box-shadow:0 2px 0 #8A2E0E33, 0 12px 26px #8A2E0E45;
+  }
+  .link.featured .badge{background:#FFFFFF2B}
+  .link.featured .name{color:#FFFFFF}
+  .link.featured .handle{color:#FFFFFFD1}
+  .link.featured .chev{color:#FFFFFFB8}
+
+  /* ── footer ── */
+  footer{
+    margin-top:34px;
+    text-align:center;
+    font-size:11.5px;
+    font-weight:450;
+    letter-spacing:0.01em;
+    color:#CFE0D6A8;
+    line-height:1.7;
+  }
+  .dot{color:#FFFFFF3D;padding:0 6px}
+
+  @media (max-width:360px){
+    .wrap{padding-left:18px;padding-right:18px}
+    .name{font-size:14.5px}
+    .avatar{width:92px;height:92px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .link{transition:none}
+  }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <img class="avatar" src="profile.png" width="104" height="104" alt="역노화연구소 마스코트">
+      <h1>역노화연구소</h1>
+      <p class="tagline">과학 기반 롱제비티 · 역노화 연구 &amp; 커뮤니티</p>
+      <span class="rule" aria-hidden="true"></span>
+    </header>
+
+    <nav aria-label="역노화연구소 채널 링크">
+      <a class="link featured" href="https://cafe.daangn.com/yeognohwa-yeong" target="_blank" rel="noopener">
+        <span class="badge" aria-hidden="true">🥕</span>
+        <span class="label">
+          <span class="name">당근 카페 · 역노화연구소</span>
+          <span class="handle">롱제비티클럽 · 동네 이웃과 함께</span>
+        </span>
+        <span class="chev" aria-hidden="true"><svg width="7" height="12" viewBox="0 0 7 12" fill="none"><path d="M1 1l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+
+      <a class="link" href="https://www.youtube.com/@longevity_kr" target="_blank" rel="noopener">
+        <span class="badge" aria-hidden="true">▶️</span>
+        <span class="label">
+          <span class="name">유튜브</span>
+          <span class="handle">@longevity_kr</span>
+        </span>
+        <span class="chev" aria-hidden="true"><svg width="7" height="12" viewBox="0 0 7 12" fill="none"><path d="M1 1l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+
+      <a class="link" href="https://www.instagram.com/longevity.kr/" target="_blank" rel="noopener">
+        <span class="badge" aria-hidden="true">📸</span>
+        <span class="label">
+          <span class="name">인스타그램</span>
+          <span class="handle">@longevity.kr</span>
+        </span>
+        <span class="chev" aria-hidden="true"><svg width="7" height="12" viewBox="0 0 7 12" fill="none"><path d="M1 1l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+
+      <a class="link" href="https://www.tiktok.com/@longevity.kr" target="_blank" rel="noopener">
+        <span class="badge" aria-hidden="true">🎵</span>
+        <span class="label">
+          <span class="name">틱톡</span>
+          <span class="handle">@longevity.kr</span>
+        </span>
+        <span class="chev" aria-hidden="true"><svg width="7" height="12" viewBox="0 0 7 12" fill="none"><path d="M1 1l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+
+      <a class="link" href="https://x.com/longevity_kr" target="_blank" rel="noopener">
+        <span class="badge" aria-hidden="true">𝕏</span>
+        <span class="label">
+          <span class="name">X (트위터)</span>
+          <span class="handle">@longevity_kr</span>
+        </span>
+        <span class="chev" aria-hidden="true"><svg width="7" height="12" viewBox="0 0 7 12" fill="none"><path d="M1 1l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+    </nav>
+
+    <footer>
+      © 역노화연구소<span class="dot">·</span>longevity.kr
+    </footer>
+  </main>
+</body>
+</html>
