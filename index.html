@@ -1,241 +1,375 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>역노화연구소 · longevity.kr</title>
-<meta name="description" content="과학 기반 롱제비티 · 역노화 연구 & 커뮤니티. 당근 카페, 유튜브, 인스타그램, 틱톡, X를 한곳에서.">
-<meta name="theme-color" content="#0F3D2E">
-<link rel="canonical" href="https://longevity.kr/">
-
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="역노화연구소">
-<meta property="og:title" content="역노화연구소 · longevity.kr">
-<meta property="og:description" content="과학 기반 롱제비티 · 역노화 연구 & 커뮤니티. 당근 카페, 유튜브, 인스타그램, 틱톡, X를 한곳에서.">
-<meta property="og:url" content="https://longevity.kr/">
-<meta property="og:image" content="https://longevity.kr/og.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="역노화연구소 · longevity.kr">
-<meta name="twitter:description" content="과학 기반 롱제비티 · 역노화 연구 & 커뮤니티">
-<meta name="twitter:image" content="https://longevity.kr/og.png">
-
-<link rel="icon" href="profile.png" type="image/png">
-<link rel="apple-touch-icon" href="profile.png">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-
-<style>
-  :root{
-    --green-900:#0B3125;
-    --green-800:#0F3D2E;
-    --green-700:#14533C;
-    --green-500:#1F7A56;
-    --green-100:#E7F0EA;
-    --ivory:#F8FAF8;
-    --white:#FFFFFF;
-    --ink:#123225;
-    --muted:#5F7168;
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>역노화연구소 | 과학으로 배우고 함께 실천하는 롱제비티</title>
+  <meta name="description" content="더 오래보다, 더 건강하게. 역노화연구소에서 수면, 식사, 운동, 회복의 기초를 익히고 매일 작은 습관을 기록해요. 논문으로 읽는 주간 역노화 뉴스와 당근카페, 유튜브, 인스타그램, 틱톡, X를 한곳에서 만나요.">
+  <link rel="canonical" href="https://longevity.kr/">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta name="color-scheme" content="light">
+  <meta name="apple-mobile-web-app-title" content="역노화연구소">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <!-- <meta name="naver-site-verification" content="네이버 인증값"> -->
+  <!-- <meta name="google-site-verification" content="구글 인증값"> -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="역노화연구소">
+  <meta property="og:url" content="https://longevity.kr/">
+  <meta property="og:title" content="역노화연구소 | 더 오래보다, 더 건강하게.">
+  <meta property="og:description" content="노화의 과학을 읽고, 오늘의 작은 습관을 함께 만듭니다.">
+  <meta property="og:image" content="https://longevity.kr/assets/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="새싹 토끼와 함께하는 역노화연구소. 더 오래보다, 더 건강하게.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@longevity_kr">
+  <meta name="twitter:title" content="역노화연구소 | 더 오래보다, 더 건강하게.">
+  <meta name="twitter:description" content="노화의 과학을 읽고, 오늘의 작은 습관을 함께 만듭니다.">
+  <meta name="twitter:image" content="https://longevity.kr/assets/og.png">
+  <meta name="twitter:image:alt" content="당근을 꼭 안은 새싹 토끼와 역노화연구소의 슬로건">
+  <script type="application/ld+json" id="organization">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "역노화연구소",
+    "alternateName": "Reverse Aging Lab",
+    "url": "https://longevity.kr/",
+    "logo": "https://longevity.kr/apple-touch-icon.png",
+    "slogan": "더 오래보다, 더 건강하게.",
+    "sameAs": [
+      "https://cafe.daangn.com/yeognohwa-yeong",
+      "https://www.youtube.com/@longevity_kr",
+      "https://www.instagram.com/longevity.kr/",
+      "https://www.tiktok.com/@longevity.kr",
+      "https://x.com/longevity_kr"
+    ]
   }
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;padding:0}
-  body{
-    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
-    color:var(--ivory);
-    background:var(--green-800);
-    background-image:
-      radial-gradient(120% 60% at 50% 0%, #17604699 0%, #17604600 62%),
-      linear-gradient(180deg, var(--green-900) 0%, var(--green-800) 42%, var(--green-700) 100%);
-    background-repeat:no-repeat;
-    background-attachment:fixed;
-    min-height:100dvh;
-    -webkit-font-smoothing:antialiased;
-    text-rendering:optimizeLegibility;
-  }
-  .wrap{
-    width:100%;
-    max-width:460px;
-    margin:0 auto;
-    padding:calc(48px + env(safe-area-inset-top)) 22px calc(28px + env(safe-area-inset-bottom));
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-  }
-
-  /* ── header ── */
-  header{display:flex;flex-direction:column;align-items:center;text-align:center}
-  .avatar{
-    width:104px;height:104px;border-radius:50%;
-    object-fit:cover;display:block;
-    border:3px solid #FFFFFF1F;
-    box-shadow:0 10px 28px #04170F66, 0 0 0 6px #FFFFFF12;
-    background:var(--green-900);
-  }
-  h1{
-    margin:18px 0 0;
-    font-size:23px;
-    font-weight:700;
-    letter-spacing:-0.02em;
-    line-height:1.3;
-  }
-  .tagline{
-    margin:8px 0 0;
-    font-size:13.5px;
-    font-weight:450;
-    line-height:1.55;
-    color:#DDE9E1C7;
-    letter-spacing:-0.01em;
-  }
-  .rule{
-    width:34px;height:2px;border-radius:2px;
-    background:#FFFFFF2E;
-    margin:22px 0 0;
-  }
-
-  /* ── links ── */
-  nav{
-    width:100%;
-    margin-top:26px;
-    display:flex;
-    flex-direction:column;
-    gap:11px;
-  }
-  .link{
-    display:flex;
-    align-items:center;
-    gap:13px;
-    width:100%;
-    padding:13px 15px;
-    border-radius:16px;
-    background:var(--white);
-    color:var(--ink);
-    text-decoration:none;
-    box-shadow:0 2px 0 #0A2A1E14, 0 10px 24px #04170F2E;
-    transform:translateZ(0);
-    transition:transform .16s ease, box-shadow .16s ease, background .16s ease;
-  }
-  .link:active{transform:scale(.977);box-shadow:0 1px 0 #0A2A1E14, 0 4px 12px #04170F26}
-  @media (hover:hover){
-    .link:hover{transform:translateY(-2px);box-shadow:0 2px 0 #0A2A1E14, 0 14px 30px #04170F3D}
-  }
-  .badge{
-    flex:0 0 auto;
-    width:42px;height:42px;border-radius:13px;
-    background:var(--green-100);
-    display:flex;align-items:center;justify-content:center;
-    font-size:20px;line-height:1;
-  }
-  .label{flex:1 1 auto;min-width:0}
-  .name{
-    display:block;
-    font-size:15px;font-weight:650;letter-spacing:-0.015em;
-    color:var(--ink);
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  }
-  .handle{
-    display:block;
-    margin-top:2px;
-    font-size:12.5px;font-weight:450;letter-spacing:-0.005em;
-    color:var(--muted);
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  }
-  .chev{
-    flex:0 0 auto;
-    color:#A9BBB1;
-    display:flex;align-items:center;
-  }
-  .chev svg{display:block}
-
-  /* featured: 당근 카페 */
-  .link.featured{
-    background:linear-gradient(135deg,#FF7A45 0%,#F2632F 100%);
-    color:#FFFFFF;
-    box-shadow:0 2px 0 #8A2E0E33, 0 12px 26px #8A2E0E45;
-  }
-  .link.featured .badge{background:#FFFFFF2B}
-  .link.featured .name{color:#FFFFFF}
-  .link.featured .handle{color:#FFFFFFD1}
-  .link.featured .chev{color:#FFFFFFB8}
-
-  /* ── footer ── */
-  footer{
-    margin-top:34px;
-    text-align:center;
-    font-size:11.5px;
-    font-weight:450;
-    letter-spacing:0.01em;
-    color:#CFE0D6A8;
-    line-height:1.7;
-  }
-  .dot{color:#FFFFFF3D;padding:0 6px}
-
-  @media (max-width:360px){
-    .wrap{padding-left:18px;padding-right:18px}
-    .name{font-size:14.5px}
-    .avatar{width:92px;height:92px}
-  }
-  @media (prefers-reduced-motion:reduce){
-    .link{transition:none}
-  }
-</style>
+  </script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="./assets/sprout-text.woff2" crossorigin>
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/today.css">
+  <script src="./js/storage.js"></script>
+  <script src="./js/app.js" defer></script>
+  <script src="./js/guide.js" defer></script>
+  <script src="./js/routine.js" defer></script>
+  <script src="./js/news.js" defer></script>
 </head>
-<body>
-  <main class="wrap">
-    <header>
-      <img class="avatar" src="profile.png" width="104" height="104" alt="역노화연구소 마스코트">
-      <h1>역노화연구소</h1>
-      <p class="tagline">과학 기반 롱제비티 · 역노화 연구 &amp; 커뮤니티</p>
-      <span class="rule" aria-hidden="true"></span>
+<body id="top">
+  <a href="#main" class="skip">본문으로 건너뛰기</a>
+  <div id="site">
+    <header id="header" class="header">
+      <div class="wrap head-inner">
+        <a class="brand tap" href="#top" aria-label="역노화연구소 처음으로">
+          <img src="./favicon.svg" width="44" height="44" alt="">
+          <span>역노화연구소</span>
+        </a>
+        <nav id="nav" aria-label="주요 메뉴">
+          <a class="tap" href="#routine">루틴</a>
+          <a class="tap" href="#guide">입문</a>
+          <a class="tap" href="#news">뉴스</a>
+          <a class="tap" href="#channels">채널</a>
+          <a class="tap" href="#about">연구소 소개</a>
+        </nav>
+        <div class="head-controls">
+          <button class="size-toggle tap" id="size-toggle" type="button" aria-pressed="false" aria-label="글자 크게" title="글자 크게">
+            <span class="size-mark" aria-hidden="true">가<svg class="icon"><use href="#i-plus"/></svg></span>
+            <span id="size-label">글자 크게</span>
+          </button>
+          <button id="menu-toggle" type="button" class="icon-button menu-toggle tap" aria-controls="nav" aria-expanded="false" aria-label="메뉴 열기" title="메뉴 열기">
+            <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+          </button>
+        </div>
+      </div>
     </header>
+    <main id="main" class="wrap" tabindex="-1">
+      <section id="home" class="hero" aria-labelledby="slogan">
+        <div class="sky" aria-hidden="true"></div>
+        <div class="day-switch">
+          <button type="button" id="yesterday" class="date-step tap" aria-label="이전 날" title="이전 날"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button>
+          <button class="current-date tap" type="button" id="date-button" aria-haspopup="dialog" aria-controls="reader" aria-expanded="false" title="최근 7일 기록">
+            <time id="kst-date"></time><span class="today-chip" id="today-chip">오늘</span>
+          </button>
+          <button type="button" id="tomorrow" class="date-step tap" aria-label="다음 날" title="다음 날" disabled><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
+        </div>
+        <div class="hero-copy">
+          <h1 id="slogan">더 오래보다, 더 건강하게.</h1>
+          <p class="hero-lead">노화의 과학을 읽고, 오늘의 작은 습관을 함께 만듭니다.</p>
+        </div>
+        <div class="playground">
+          <div class="bunny-stage">
+            <img class="clouds" width="540" height="300" src="./assets/sky.svg" alt="" fetchpriority="high">
+            <div class="stage-floor"></div>
+            <button type="button" id="bunny" class="bunny-float" aria-label="새싹 토끼의 한마디 듣기" title="토끼의 한마디">
+              <span class="bunny-pose">
+                <img class="hero-bunny" src="./assets/mascot.svg" alt="작은 당근을 안고 있는 새싹 토끼" width="360" height="400" fetchpriority="high">
+                <img class="joy-bunny" src="./assets/mascot.svg#joy" alt="" width="360" height="400" decoding="async">
+              </span>
+            </button>
+            <div id="confetti" aria-hidden="true"></div>
+          </div>
+          <p id="encouragement" class="speech">오늘도 하나씩 해볼까요?</p>
+        </div>
+        <div class="hero-actions">
+          <a id="hero-cafe" class="pill primary tap" href="#channels" data-cafe target="_blank" rel="noopener noreferrer">
+            <svg class="icon" aria-hidden="true"><use href="#i-carrot"/></svg>당근카페 바로가기
+          </a>
+          <a class="pill secondary tap" id="go-routine" href="#routine">오늘의 루틴 보기<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
+        </div>
+        <section id="routine" class="routine" aria-labelledby="routine-title">
+          <div class="routine-heading">
+            <h2 id="routine-title"><span id="day-label">오늘의 루틴</span> <span class="tally" aria-hidden="true"><b id="done">0</b><span> / 4</span></span></h2>
+            <button class="week-action tap" type="button" id="records" aria-haspopup="dialog" aria-expanded="false" aria-controls="reader"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>7일 기록<svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
+            <button class="week-action tap" type="button" id="return-today" hidden>오늘로 돌아가기<svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
+          </div>
+          <div class="meter" role="progressbar" aria-label="선택한 날의 루틴" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" id="progress">
+            <span id="bar"></span>
+          </div>
+          <fieldset class="tasks">
+            <legend class="sr-only" id="task-legend">오늘 실천한 습관을 선택하세요</legend>
+            <label class="task tap task-sun">
+              <input type="checkbox" name="routine" value="sun" aria-label="아침 햇빛 10분">
+              <span class="check" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+              <img src="./assets/habit-sun.webp" width="272" height="272" alt="">
+              <span class="task-copy"><b>아침 햇빛</b><span>10분 쬐기</span></span>
+            </label>
+            <label class="task tap task-meal">
+              <input type="checkbox" name="routine" value="meal" aria-label="식물성 단백질 한 끼">
+              <span class="check" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+              <img src="./assets/habit-meal.webp" width="272" height="272" alt="">
+              <span class="task-copy"><b>식물성 단백질</b><span>한 끼 챙기기</span></span>
+            </label>
+            <label class="task tap task-walk">
+              <input type="checkbox" name="routine" value="walk" aria-label="Zone 2 걷기 20분" aria-describedby="pace">
+              <span class="check" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+              <img src="./assets/habit-walk.webp" width="272" height="272" alt="">
+              <span class="task-copy"><b>Zone 2 걷기</b><span>20분 걷기</span></span>
+            </label>
+            <label class="task tap task-screen">
+              <input type="checkbox" name="routine" value="screen" aria-label="취침 1시간 전 화면 줄이기">
+              <span class="check" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+              <img src="./assets/habit-screen.webp" width="272" height="272" alt="">
+              <span class="task-copy"><b>화면 줄이기</b><span>잠들기 1시간 전</span></span>
+            </label>
+          </fieldset>
+          <p role="status" aria-live="polite" class="sr-only" id="routine-live"></p>
+          <div id="celebration" hidden>
+            <a class="pill primary tap" href="#channels" data-cafe target="_blank" rel="noopener noreferrer">
+              <svg class="icon" aria-hidden="true"><use href="#i-carrot"/></svg>당근카페에 오늘 루틴 인증하기
+            </a>
+          </div>
+          <div class="after-checks">
+            <p class="storage-note"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span id="storage-status">기록은 이 브라우저에만 저장돼요.</span></p>
+            <button type="button" class="whats-this tap" id="pace" aria-expanded="false" aria-haspopup="dialog" aria-controls="reader">Zone 2란?<svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
+          </div>
+        </section>
+      </section>
 
-    <nav aria-label="역노화연구소 채널 링크">
-      <a class="link featured" href="https://cafe.daangn.com/yeognohwa-yeong" target="_blank" rel="noopener">
-        <span class="badge" aria-hidden="true">🥕</span>
-        <span class="label">
-          <span class="name">당근 카페 · 역노화연구소</span>
-          <span class="handle">롱제비티클럽 · 동네 이웃과 함께</span>
-        </span>
-        <span class="chev" aria-hidden="true"><svg width="7" height="12" viewBox="0 0 7 12" fill="none"><path d="M1 1l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      </a>
+      <section class="section guide" id="guide" aria-labelledby="guide-title" data-reveal>
+        <div class="heading">
+          <h2 id="guide-title">역노화 입문 가이드</h2>
+          <div class="arrows">
+            <button type="button" class="icon-button tap" id="prev" aria-label="이전 입문 카드" title="이전 카드" aria-controls="lessons" disabled>
+              <svg class="icon" aria-hidden="true"><use href="#i-left"/></svg>
+            </button>
+            <button type="button" class="icon-button tap" id="next" aria-label="다음 입문 카드" title="다음 카드" aria-controls="lessons">
+              <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg>
+            </button>
+          </div>
+        </div>
+        <p class="sr-only" id="slide-hint">옆으로 밀거나 좌우 방향키로 이동하고, 카드를 선택해 자세히 읽어보세요.</p>
+        <div class="lessons" id="lessons" role="group" aria-roledescription="캐러셀" aria-label="역노화 입문 주제" aria-describedby="slide-hint" tabindex="0">
+          <article class="lesson">
+            <div class="lesson-base card"></div>
+            <h3><button type="button" class="lesson-toggle tap" aria-expanded="false" aria-controls="lesson-sleep">
+              <img src="./assets/guide-sleep.webp" width="480" height="384" alt="" loading="lazy" decoding="async" draggable="false">
+              <span class="lesson-label"><span>수면 &amp; 아침 빛</span><span class="plus"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span></span>
+            </button></h3>
+            <div id="lesson-sleep" class="lesson-body" hidden>
+              <ul>
+                <li>몸속 생체 시계는 빛과 어둠으로 낮과 밤을 구분해요.</li>
+                <li>아침에 밝은 빛을 보면 몸에 하루의 시작을 알릴 수 있어요.</li>
+                <li>밤늦게 보는 밝은 화면은 잠드는 시간을 늦출 수 있어요.</li>
+              </ul>
+              <p class="practice"><b>오늘의 실천</b>아침에 일어나면 커튼을 열고 밝은 곳에서 하루를 시작해요.</p>
+              <a class="citation tap" href="https://www.nhlbi.nih.gov/health/sleep-deprivation/body-clock" target="_blank" rel="noopener noreferrer">미국 국립심폐혈액연구소 자료<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+            </div>
+          </article>
+          <article class="lesson">
+            <div class="lesson-base card"></div>
+            <h3><button type="button" class="lesson-toggle tap" aria-expanded="false" aria-controls="lesson-protein">
+              <img src="./assets/guide-meal.webp" width="480" height="384" alt="" loading="lazy" decoding="async" draggable="false">
+              <span class="lesson-label"><span>식물성 중심 균형 단백질</span><span class="plus"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span></span>
+            </button></h3>
+            <div class="lesson-body" id="lesson-protein" hidden>
+              <ul>
+                <li>단백질은 근육을 유지하는 데 필요한 영양소예요.</li>
+                <li>콩과 두부는 식물성 단백질을 챙기기 좋은 식품이에요.</li>
+                <li>현미밥에 두부와 채소를 곁들이고, 견과류를 조금 더해보세요.</li>
+              </ul>
+              <p class="practice"><b>오늘의 실천</b>점심에 먹는 비빔밥이나 샐러드에 으깬 두부를 한 숟갈 얹어봐요.</p>
+              <a class="citation tap" href="https://health.kdca.go.kr/healthinfo/biz/health/ntcnInfo/healthSourc/thtimtCntnts/thtimtCntntsView.do?thtimt_cntnts_sn=134" target="_blank" rel="noopener noreferrer">질병관리청 식사 가이드<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+            </div>
+          </article>
+          <article class="lesson">
+            <div class="lesson-base card"></div>
+            <h3><button type="button" class="lesson-toggle tap" aria-expanded="false" aria-controls="lesson-move">
+              <img src="./assets/guide-walk.webp" width="480" height="384" alt="" loading="lazy" decoding="async" draggable="false">
+              <span class="lesson-label"><span>Zone 2 &amp; 근력</span><span class="plus"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span></span>
+            </button></h3>
+            <div class="lesson-body" id="lesson-move" hidden>
+              <ul>
+                <li>Zone 2는 숨이 조금 차도 문장으로 대화할 수 있는 정도의 운동 강도예요.</li>
+                <li>같은 속도로 걸어도 사람마다 느끼는 강도가 달라요.</li>
+                <li>걷기와 함께 근육에 힘을 주는 운동도 해보세요.</li>
+              </ul>
+              <p class="practice"><b>오늘의 실천</b>무리 없이 대화할 수 있는 속도로 5분간 걸어봐요.</p>
+              <div class="citation-list">
+                <a class="citation tap" href="https://www.houstonmethodist.org/blog/articles/2025/oct/is-zone-2-cardio-the-best-for-your-health/" target="_blank" rel="noopener noreferrer">운동 강도 안내<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+                <a class="citation tap" href="https://www.cdc.gov/physical-activity-basics/guidelines/adults.html" target="_blank" rel="noopener noreferrer">근력 운동 안내<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+              </div>
+            </div>
+          </article>
+          <article class="lesson">
+            <div class="lesson-base card"></div>
+            <h3><button type="button" class="lesson-toggle tap" aria-expanded="false" aria-controls="lesson-rest">
+              <img src="./assets/guide-rest.webp" width="480" height="384" alt="" loading="lazy" decoding="async" draggable="false">
+              <span class="lesson-label"><span>스트레스 &amp; 회복</span><span class="plus"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span></span>
+            </button></h3>
+            <div class="lesson-body" id="lesson-rest" hidden>
+              <ul>
+                <li>긴장이 느껴질 때는 잠시 멈추고 편하게 앉아보세요.</li>
+                <li>발바닥을 바닥에 붙이고 어깨의 힘을 빼요.</li>
+                <li>숨을 억지로 깊게 들이마시지 말고 편한 속도로 쉬어요.</li>
+              </ul>
+              <p class="practice"><b>오늘의 실천</b>다음 일을 시작하기 전에 코로 들이쉬고 입으로 내쉬는 호흡을 천천히 해봐요.</p>
+              <a class="citation tap" href="https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/breathing-exercises-for-stress/" target="_blank" rel="noopener noreferrer">영국 국민보건서비스 호흡 안내<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+            </div>
+          </article>
+        </div>
+        <div id="page-dots" class="page-dots" role="group" aria-label="입문 카드 위치"></div>
+      </section>
 
-      <a class="link" href="https://www.youtube.com/@longevity_kr" target="_blank" rel="noopener">
-        <span class="badge" aria-hidden="true">▶️</span>
-        <span class="label">
-          <span class="name">유튜브</span>
-          <span class="handle">@longevity_kr</span>
-        </span>
-        <span class="chev" aria-hidden="true"><svg width="7" height="12" viewBox="0 0 7 12" fill="none"><path d="M1 1l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      </a>
+      <div id="after-guide">
+        <section id="news" class="section news" aria-labelledby="news-title" data-reveal>
+          <div class="heading">
+            <h2 id="news-title">주간 역노화 뉴스</h2>
+            <p>논문으로 읽는 건강 이야기</p>
+          </div>
+          <div id="news-grid" class="news-grid" aria-busy="true">
+            <div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div>
+          </div>
+          <div class="load-state" id="news-status" role="status"></div>
+          <button type="button" id="more" class="pill secondary tap" aria-controls="news-grid" hidden>더 보기<svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+        </section>
 
-      <a class="link" href="https://www.instagram.com/longevity.kr/" target="_blank" rel="noopener">
-        <span class="badge" aria-hidden="true">📸</span>
-        <span class="label">
-          <span class="name">인스타그램</span>
-          <span class="handle">@longevity.kr</span>
-        </span>
-        <span class="chev" aria-hidden="true"><svg width="7" height="12" viewBox="0 0 7 12" fill="none"><path d="M1 1l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      </a>
-
-      <a class="link" href="https://www.tiktok.com/@longevity.kr" target="_blank" rel="noopener">
-        <span class="badge" aria-hidden="true">🎵</span>
-        <span class="label">
-          <span class="name">틱톡</span>
-          <span class="handle">@longevity.kr</span>
-        </span>
-        <span class="chev" aria-hidden="true"><svg width="7" height="12" viewBox="0 0 7 12" fill="none"><path d="M1 1l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      </a>
-
-      <a class="link" href="https://x.com/longevity_kr" target="_blank" rel="noopener">
-        <span class="badge" aria-hidden="true">𝕏</span>
-        <span class="label">
-          <span class="name">X (트위터)</span>
-          <span class="handle">@longevity_kr</span>
-        </span>
-        <span class="chev" aria-hidden="true"><svg width="7" height="12" viewBox="0 0 7 12" fill="none"><path d="M1 1l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      </a>
-    </nav>
-
+        <section id="channels" class="section channels" aria-labelledby="channels-title" data-reveal>
+          <div class="heading"><h2 id="channels-title">함께하는 채널</h2></div>
+          <div class="channel-grid" id="channel-grid" aria-busy="true">
+            <div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div>
+          </div>
+          <div class="load-state" id="channel-status" role="status"></div>
+        </section>
+        <section id="about" class="section principles" aria-labelledby="principles-title" data-reveal>
+          <h2 id="principles-title">연구소의 세 가지 약속</h2>
+          <p class="philosophy">오래 사는 것보다 노화와 질병으로 겪는 고통을 줄이는 데 집중해요.</p>
+          <ul class="principle-grid" role="list">
+            <li class="principle">
+              <span class="icon-disc mint"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>
+              <div><h3>근거를 먼저 봅니다</h3><p>연구 대상과 방법을 살펴봐요.</p></div>
+            </li>
+            <li class="principle">
+              <span class="icon-disc peach"><svg class="icon" aria-hidden="true"><use href="#i-scales"/></svg></span>
+              <div><h3>과장하지 않습니다</h3><p>연구의 한계도 함께 전해요.</p></div>
+            </li>
+            <li class="principle">
+              <span class="icon-disc lavender"><svg class="icon" aria-hidden="true"><use href="#i-timer"/></svg></span>
+              <div><h3>매일 5분 실천합니다</h3><p>작은 습관 하나부터 시작해요.</p></div>
+            </li>
+          </ul>
+        </section>
+      </div>
+      <noscript><p class="no-js">루틴을 기록하고 입문 카드와 뉴스를 읽으려면 자바스크립트를 켜주세요. <a href="https://cafe.daangn.com/yeognohwa-yeong" target="_blank" rel="noopener noreferrer">당근카페 바로가기</a></p></noscript>
+    </main>
     <footer>
-      © 역노화연구소<span class="dot">·</span>longevity.kr
+      <div class="wrap footer-inner">
+        <p class="copyright">© 역노화연구소 · longevity.kr</p>
+        <p class="contact">협업·모임 문의: <span id="contact">[이메일 입력]</span></p>
+        <a class="to-top icon-button tap" href="#top" aria-label="맨 위로" title="맨 위로"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
+        <p class="disclaimer">본 사이트의 내용은 일반 건강정보이며 의학적 진단·치료를 대신하지 않습니다.</p>
+      </div>
     </footer>
-  </main>
+    <nav class="tabs" aria-label="하단 메뉴">
+      <a class="tab tap" href="#top" aria-current="location"><svg class="icon" aria-hidden="true"><use href="#i-tab-house"/></svg>홈</a>
+      <a class="tab tap" href="#routine"><svg class="icon" aria-hidden="true"><use href="#i-tab-calendar-check"/></svg>루틴</a>
+      <a class="tab tap" href="#guide"><svg class="icon" aria-hidden="true"><use href="#i-tab-book-open-text"/></svg>입문</a>
+      <a class="tab tap" href="#news"><svg class="icon" aria-hidden="true"><use href="#i-tab-newspaper-clipping"/></svg>뉴스</a>
+      <a class="tab tap" href="#channels"><svg class="icon" aria-hidden="true"><use href="#i-tab-chat-circle-dots"/></svg>채널</a>
+    </nav>
+    <div class="docked" id="dock" role="region" aria-label="당근카페 빠른 이동" aria-hidden="true">
+      <a class="pill primary tap" href="#channels" data-cafe target="_blank" rel="noopener noreferrer" tabindex="-1">
+        <svg class="icon" aria-hidden="true"><use href="#i-carrot"/></svg><span id="dock-label">당근카페 바로가기</span>
+      </a>
+    </div>
+  </div>
+  <template id="week-dialog">
+    <div class="week-content">
+      <p class="week-summary"></p>
+      <ol class="week" id="week" role="list" aria-label="최근 7일 실천 기록"></ol>
+      <div class="week-preview">
+        <h3 class="week-date"></h3>
+        <ul class="week-list" role="list"></ul>
+      </div>
+      <button type="button" class="view-day pill tap">선택한 날 보기</button>
+    </div>
+  </template>
+  <dialog class="reader" id="reader" aria-labelledby="reader-title" aria-modal="true">
+    <div class="veil" aria-hidden="true"></div>
+    <div class="sheet">
+      <div class="sheet-head">
+        <h2 id="reader-title" tabindex="-1"></h2>
+        <button class="icon-button tap" type="button" id="reader-close" aria-label="닫기" title="닫기">
+          <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+        </button>
+      </div>
+      <div class="reader-body" id="reader-body"></div>
+    </div>
+  </dialog>
+  <!-- Lucide (ISC), Phosphor (MIT) · assets/licenses -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="icons" width="0" height="0" aria-hidden="true" focusable="false">
+    <symbol id="i-tab-house" viewBox="0 0 256 256" fill="currentColor"><path d="M224,120v96a8,8,0,0,1-8,8H160a8,8,0,0,1-8-8V164a4,4,0,0,0-4-4H108a4,4,0,0,0-4,4v52a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V120a16,16,0,0,1,4.69-11.31l80-80a16,16,0,0,1,22.62,0l80,80A16,16,0,0,1,224,120Z"/></symbol>
+    <symbol id="i-tab-calendar-check" viewBox="0 0 256 256" fill="currentColor"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM169.66,133.66l-48,48a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L116,164.69l42.34-42.35a8,8,0,0,1,11.32,11.32ZM48,80V48H72v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80Z"/></symbol>
+    <symbol id="i-tab-book-open-text" viewBox="0 0 256 256" fill="currentColor"><path d="M232,48H168a32,32,0,0,0-32,32v87.73a8.17,8.17,0,0,1-7.47,8.25,8,8,0,0,1-8.53-8V80A32,32,0,0,0,88,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,23.94,7.9,7.9,0,0,0,5.12,7.55A8,8,0,0,0,136,232a24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM208,168H168.27a8.17,8.17,0,0,1-8.25-7.47,8,8,0,0,1,8-8.53h39.73a8.17,8.17,0,0,1,8.25,7.47A8,8,0,0,1,208,168Zm0-32H168.27a8.17,8.17,0,0,1-8.25-7.47,8,8,0,0,1,8-8.53h39.73a8.17,8.17,0,0,1,8.25,7.47A8,8,0,0,1,208,136Zm0-32H168.27A8.17,8.17,0,0,1,160,96.53,8,8,0,0,1,168,88h39.73A8.17,8.17,0,0,1,216,95.47,8,8,0,0,1,208,104Z"/></symbol>
+    <symbol id="i-tab-newspaper-clipping" viewBox="0 0 256 256" fill="currentColor"><path d="M216,40H40A16,16,0,0,0,24,56V216a8,8,0,0,0,11.58,7.15L64,208.94l28.42,14.21a8,8,0,0,0,7.16,0L128,208.94l28.42,14.21a8,8,0,0,0,7.16,0L192,208.94l28.42,14.21A8,8,0,0,0,232,216V56A16,16,0,0,0,216,40ZM116,160a4,4,0,0,1-4,4H64a4,4,0,0,1-4-4V96a4,4,0,0,1,4-4h48a4,4,0,0,1,4,4Zm76-8H144a8,8,0,0,1,0-16h48a8,8,0,0,1,0,16Zm0-32H144a8,8,0,0,1,0-16h48a8,8,0,0,1,0,16Z"/></symbol>
+    <symbol id="i-tab-chat-circle-dots" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24ZM84,140a12,12,0,1,1,12-12A12,12,0,0,1,84,140Zm44,0a12,12,0,1,1,12-12A12,12,0,0,1,128,140Zm44,0a12,12,0,1,1,12-12A12,12,0,0,1,172,140Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 5v14" /> <path d="m19 12-7 7-7-7" /></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="m15 18-6-6 6-6" /></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="m9 18 6-6-6-6" /></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="m6 9 6 6 6-6" /></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 12h14" /></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M20 6 9 17l-5-5" /></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="16" r="1" /> <rect x="3" y="10" width="18" height="12" rx="2" /> <path d="M7 10V7a5 5 0 0 1 10 0v3" /></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="M8 13h.01" /> <path d="M12 13h.01" /> <path d="M16 13h.01" /> <path d="M8 17h.01" /> <path d="M12 17h.01" /> <path d="M16 17h.01" /></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol>
+    <symbol id="i-retry" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" /></symbol>
+    <symbol id="i-carrot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M15 16a1 1 0 0 0-7-7q-4 4-5.987 12.385a.5.5 0 0 0 .602.602Q11 20 15 16l-3-3" /> <path d="M15 9q4 4 7 0-3-4-7 0 4-4 0-7-4 3 0 7" /> <path d="m8 15-2.58-2.58" /></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 5v16" /> <path d="m16 12 2 2 4-4" /> <path d="M22 6V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2h4.001A2 2 0 0 0 22 17v-1.344" /></symbol>
+    <symbol id="i-scales" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v18" /> <path d="m19 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" /> <path d="m5 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M7 21h10" /></symbol>
+    <symbol id="i-timer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><line x1="10" x2="14" y1="2" y2="2" /> <line x1="12" x2="15" y1="14" y2="11" /> <circle cx="12" cy="14" r="8" /></symbol>
+    <symbol id="i-daangn" viewBox="0 0 256 256" fill="currentColor"><path d="M183.6,151.6C144,192,43.81,223,43.81,223A8,8,0,0,1,33,212.19S64,112,104.4,72.4a56,56,0,0,1,79.2,79.2Z" opacity="0.2"/><path d="M232,64H203.31l26.35-26.34a8,8,0,0,0-11.32-11.32L192,52.69V24a8,8,0,0,0-16,0V56.57a64,64,0,0,0-77.2,10.12l0,0,0,0,0,0c-40.1,39.39-70.25,133.08-73.19,142.45a16,16,0,0,0,21.26,21.26c9.37-2.94,103.18-33.13,142.47-73.21A64,64,0,0,0,199.43,80H232a8,8,0,0,0,0-16Zm-54.12,82c-8.94,9.12-21.25,17.8-34.85,25.73l-25.38-25.39a8,8,0,0,0-11.32,11.32l22.09,22.09c-40.87,21.19-86.32,35.42-87,35.63A7.93,7.93,0,0,0,40,216a7.93,7.93,0,0,0,.59-1.41c.29-.93,28-89.58,64-130.67l33.77,33.77a8,8,0,0,0,11.32-11.32L116.18,72.88A48,48,0,0,1,177.88,146Z"/></symbol>
+    <symbol id="i-youtube" viewBox="0 0 256 256" fill="currentColor"><path d="M164.44,121.34l-48-32A8,8,0,0,0,104,96v64a8,8,0,0,0,12.44,6.66l48-32a8,8,0,0,0,0-13.32ZM120,145.05V111l25.58,17ZM234.33,69.52a24,24,0,0,0-14.49-16.4C185.56,39.88,131,40,128,40s-57.56-.12-91.84,13.12a24,24,0,0,0-14.49,16.4C19.08,79.5,16,97.74,16,128s3.08,48.5,5.67,58.48a24,24,0,0,0,14.49,16.41C69,215.56,120.4,216,127.34,216h1.32c6.94,0,58.37-.44,91.18-13.11a24,24,0,0,0,14.49-16.41c2.59-10,5.67-28.22,5.67-58.48S236.92,79.5,234.33,69.52Zm-15.49,113a8,8,0,0,1-4.77,5.49c-31.65,12.22-85.48,12-86,12H128c-.54,0-54.33.2-86-12a8,8,0,0,1-4.77-5.49C34.8,173.39,32,156.57,32,128s2.8-45.39,5.16-54.47A8,8,0,0,1,41.93,68c30.52-11.79,81.66-12,85.85-12h.27c.54,0,54.38-.18,86,12a8,8,0,0,1,4.77,5.49C221.2,82.61,224,99.43,224,128S221.2,173.39,218.84,182.47Z"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 256 256" fill="currentColor"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></symbol>
+    <symbol id="i-tiktok" viewBox="0 0 256 256" fill="currentColor"><path d="M224,72a48.05,48.05,0,0,1-48-48,8,8,0,0,0-8-8H128a8,8,0,0,0-8,8V156a20,20,0,1,1-28.57-18.08A8,8,0,0,0,96,130.69V88a8,8,0,0,0-9.4-7.88C50.91,86.48,24,119.1,24,156a76,76,0,0,0,152,0V116.29A103.25,103.25,0,0,0,224,128a8,8,0,0,0,8-8V80A8,8,0,0,0,224,72Zm-8,39.64a87.19,87.19,0,0,1-43.33-16.15A8,8,0,0,0,160,102v54a60,60,0,0,1-120,0c0-25.9,16.64-49.13,40-57.6v27.67A36,36,0,1,0,136,156V32h24.5A64.14,64.14,0,0,0,216,87.5Z"/></symbol>
+    <symbol id="i-twitter" viewBox="0 0 256 256" fill="currentColor"><path d="M214.75,211.71l-62.6-98.38,61.77-67.95a8,8,0,0,0-11.84-10.76L143.24,99.34,102.75,35.71A8,8,0,0,0,96,32H48a8,8,0,0,0-6.75,12.3l62.6,98.37-61.77,68a8,8,0,1,0,11.84,10.76l58.84-64.72,40.49,63.63A8,8,0,0,0,160,224h48a8,8,0,0,0,6.75-12.29ZM164.39,208,62.57,48h29L193.43,208Z"/></symbol>
+  </svg>
 </body>
 </html>

@@ -1,0 +1,35 @@
+{
+  "email": "bunniesfarm@naver.com",
+  "channels": [
+    {
+      "id": "daangn",
+      "name": "당근카페",
+      "description": "오늘 해낸 작은 습관을 나누고 서로 응원해요.",
+      "url": "https://cafe.daangn.com/yeognohwa-yeong"
+    },
+    {
+      "id": "youtube",
+      "name": "유튜브",
+      "description": "영상으로 배우는 노화의 과학",
+      "url": "https://www.youtube.com/@longevity_kr"
+    },
+    {
+      "id": "instagram",
+      "name": "인스타그램",
+      "description": "한눈에 보는 건강 습관",
+      "url": "https://www.instagram.com/longevity.kr/"
+    },
+    {
+      "id": "tiktok",
+      "name": "틱톡",
+      "description": "짧은 영상으로 따라 하는 루틴",
+      "url": "https://www.tiktok.com/@longevity.kr"
+    },
+    {
+      "id": "x",
+      "name": "X",
+      "description": "새로 나온 연구와 한 줄 생각",
+      "url": "https://x.com/longevity_kr"
+    }
+  ]
+}

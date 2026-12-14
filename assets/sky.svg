@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="300" viewBox="0 0 540 300" fill="none">
+  <defs>
+    <linearGradient id="cream" x1=".35" y1=".04" x2=".5" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset=".6" stop-color="#fafffd"/><stop offset="1" stop-color="#dcf9ed"/>
+    </linearGradient>
+    <radialGradient id="honey" cx=".38" cy=".29" r=".69">
+      <stop stop-color="#fff5a1"/><stop offset=".47" stop-color="#ffdf56"/>
+      <stop offset=".88" stop-color="#ffb519"/><stop offset="1" stop-color="#ffa11a"/>
+    </radialGradient>
+    <linearGradient id="light" x1=".5" y1=".04" x2=".5" y2=".96">
+      <stop stop-color="#fffdeb"/><stop offset="1" stop-color="#ffefba"/>
+    </linearGradient>
+    <path id="cloud" d="M28 67C-4 66-5 26 24 24C33-10 81-7 87 25C111 23 123 64 89 67C77 68 40 68 28 67Z" fill="url(#cream)"/>
+    <path id="glint" d="M19 5C21-1 26-1 28 5L32 16C33 18 34 19 37 20L45 23C51 25 51 30 45 32L37 35C34 36 33 37 32 39L28 50C26 56 21 56 19 50L15 39C14 37 13 36 10 35L3 32C-2 30-2 25 3 23L10 20C13 19 14 18 15 16Z"/>
+  </defs>
+  <g opacity=".91">
+    <use href="#cloud" transform="translate(19 61) scale(.79)"/>
+    <use href="#cloud" transform="translate(533 136) scale(-.94 .94)"/>
+  </g>
+  <use href="#glint" transform="translate(125 110) rotate(-9) scale(.61)" fill="url(#honey)"/>
+  <use href="#glint" transform="translate(390 51) rotate(11) scale(.71)" fill="url(#honey)"/>
+  <use href="#glint" transform="translate(426 43) rotate(12) scale(.28)" fill="white"/>
+  <use href="#glint" transform="translate(104 153) scale(.31)" fill="white"/>
+  <use href="#glint" transform="translate(377 210) rotate(6) scale(.38)" fill="url(#light)"/>
+</svg>
