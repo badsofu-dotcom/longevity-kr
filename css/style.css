@@ -7,6 +7,17 @@
   margin-inline: auto;
 }
 .section { margin-top: var(--section); }
+/* 한 장 분량보다 길면 콘텐츠의 자연 높이를 그대로 사용해요. */
+@media (min-width: 720px) and (prefers-reduced-motion: no-preference) {
+  .guide, .news {
+    min-height: calc(var(--viewport) - var(--scroll-offset) - var(--section));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .guide > *, .news > * { flex-shrink: 0; }
+  .news #more { align-self: center; }
+}
 .heading {
   display: flex;
   align-items: center;

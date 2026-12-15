@@ -178,7 +178,9 @@
       if (n === current) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
-    const tab = !scrollY || current < 0 ? '#top' : anchors[current].hash;
+    const intro = phone.matches && find('.hero-copy').getBoundingClientRect().top <= headerEnd + 24;
+    const tab = !scrollY || current < 0 ? '#top' :
+      intro && anchors[current].hash === '#routine' ? '#guide' : anchors[current].hash;
     tabs.forEach(a => {
       if (a.hash === tab || (a.hash === '#channels' && tab === '#about')) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
