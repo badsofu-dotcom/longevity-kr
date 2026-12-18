@@ -1,5 +1,21 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>역노화연구소 | 저속노화와 건강수명을 위한 생활 습관</title>
+<title>역노화연구소 | 저속노화와 건강수명을 위한 생활 습관</title><script>
+(()=>{
+ const a=window.llMusic=new Audio()
+ a.loop=true;a.volume=.44;a.preload='auto'
+ let enabled=true
+ try{enabled=localStorage.llSound!=='off'}catch{}
+ const start=()=>{if(!document.hidden&&a.paused)a.play().catch(()=>{})}
+ function retry(e){if(!e.target.closest?.('#wave'))start()}
+ const events=['pointerdown','pointerup','touchend','click','keydown']
+ window.llDetach=()=>events.forEach(k=>document.removeEventListener(k,retry,true))
+ if(enabled){
+  events.forEach(k=>document.addEventListener(k,retry,{capture:true,passive:true}))
+  a.src='/assets/meanwhile.mp3?v=quick1'
+  start()
+ }
+})()
+</script>
 <meta name="google-site-verification" content="Gg3XUyXOvZBjzczihCjU9iBUN8JKxyDDrxEj5O4Vn6A">
 <meta name="naver-site-verification" content="18b9e04d76c33852d4e85a98b15251365a6a49f3">
 <meta name="description" content="더 오래보다, 더 건강하게. 역노화연구소는 수면의 질, 걷기 속도, 중년 식단에 관한 장수 연구를 쉽게 풀어드려요. 롱제비티 커뮤니티에서 오늘의 작은 습관을 함께 만들어요.">
@@ -36,4 +52,4 @@
 <noscript><a href="https://cafe.daangn.com/yeognohwa-yeong" target="_blank" rel="noopener noreferrer">역노화연구소 당근카페</a></noscript></main>
 <footer><div id="count"><output>01</output><div><i></i></div>05</div></footer>
 <dialog><form method="dialog"><small>LONGEVITY LAB</small><button aria-label="닫기">×</button></form><article></article><address>본 사이트의 내용은 일반 건강정보이며 의학적 진단·치료를 대신하지 않습니다.</address></dialog>
-<script src="./js/dna.js?v=search9"></script></body></html>
+<script src="./js/dna.js?v=quick1"></script></body></html>
