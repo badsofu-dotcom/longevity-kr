@@ -1,6 +1,13 @@
 # 역노화연구소 | longevity.kr
 
-새싹 토끼와 오늘의 습관을 기록하고, 노화 연구를 읽고, 커뮤니티로 이동하는 한 페이지 웹앱이에요. 이 폴더의 내용이 곧 배포본이라 별도 빌드, 패키지 설치, 데이터베이스나 API 키가 필요 없어요.
+현재 운영 버전은 DNA in Motion입니다. GitHub Pages에서 main 브랜치의 루트를 사용하며 CNAME과 .nojekyll을 유지해 주세요.
+
+- index.html, css/dna.css, js/dna.js와 assets/dna* 파일이 3D 사이트를 구성합니다. 별도 빌드 없이 정적 서버에서 실행합니다.
+- 커뮤니티 주소와 이메일은 data/links.json에서 읽습니다. 연구 자료는 배포 시점의 data/news.json이 js/dna.js에 포함돼 있어 변경 시 다시 번들링해야 합니다.
+- 위아래 스크롤은 장면 전환, 좌우 드래그는 회전, 흩어보기는 구체의 분산과 재결합입니다.
+- 공개 코드: https://github.com/lusionltd/WebGL-Scroll-Sync 및 https://github.com/canxerian/lusion-reverse-engineered . 라이선스는 assets/dna-licenses.txt에 있습니다.
+
+<details><summary>이전 버전 운영 문서 (현재 버전에는 적용되지 않음)</summary>
 
 ## 새 첫 화면 사용법
 
@@ -146,3 +153,5 @@ Resolve-DnsName www.longevity.kr -Type CNAME
 - 첫 화면 글자는 Pretendard를 경량화하고 이름을 변경한 `Sprout Text`로 표시해요. 새 글자는 CDN의 Pretendard Variable과 기기 글꼴을 순서대로 사용해요. 서체와 SVG 아이콘의 라이선스는 `assets/licenses/`에 함께 넣었어요.
 
 다른 도메인으로 이전할 때는 `CNAME`, 저장소 설정, DNS뿐 아니라 canonical, JSON-LD, 공유 이미지 URL, `robots.txt`, `sitemap.xml`도 함께 수정해요. `404.html`은 사용자 도메인의 루트 경로를 기준으로 하므로 프로젝트 하위 경로에서만 운영할 때는 이 파일의 경로도 맞춰 주세요.
+
+</details>
