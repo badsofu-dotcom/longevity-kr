@@ -87,7 +87,7 @@ Get-Content -Raw -Encoding UTF8 .\data\links.json | ConvertFrom-Json
 
 ### 채널과 문의 이메일
 
-모든 카페 버튼은 `data/links.json`의 `daangn` 주소를 함께 사용해요. 나머지 ID `youtube`, `instagram`, `tiktok`, `x`도 바꾸지 않고 유지해요. 이메일은 `mailto:` 없이 주소만 입력하고, 채널에는 `https://`로 시작하는 전체 주소를 넣어요.
+모든 카페 버튼은 `data/links.json`의 `daangn` 주소를 함께 사용해요. 나머지 ID `youtube`, `instagram`, `threads`, `tiktok`, `x`도 바꾸지 않고 유지해요. 이메일은 `mailto:` 없이 주소만 입력하고, 채널에는 `https://`로 시작하는 전체 주소를 넣어요.
 
 주소가 바뀌면 검색 로봇도 처음부터 같은 정보를 보도록 `index.html`의 `#organization` 안 `sameAs` 배열과 `<noscript>` 안 카페 주소도 맞춰 주세요. 실행 중에는 JSON으로 주소와 구조화 데이터를 갱신해요. ‘인증하기’는 카페로 이동하는 링크예요. 글을 자동으로 쓰거나 루틴 기록을 전송하지 않아요.
 

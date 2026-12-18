@@ -468,7 +468,7 @@
 .channel h3 { font-size: var(--txt-h3); }
 .channel p { margin-top: var(--s-half); color: var(--muted); font-size: var(--txt-base); }
 .channel .out { margin-left: auto; width: 1.35em; height: 1.35em; color: var(--green-ink); }
-.channel[data-id="x"] .icon-disc { color: var(--deep); }
+.channel:is([data-id="x"],[data-id="threads"]) .icon-disc { color: var(--deep); }
 .channel.featured {
   background: var(--peach);
   min-height: var(--cafe-min);

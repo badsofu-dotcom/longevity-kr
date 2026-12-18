@@ -20,6 +20,12 @@
       "url": "https://www.instagram.com/longevity.kr/"
     },
     {
+      "id": "threads",
+      "name": "스레드",
+      "description": "매일의 작은 기록과 대화",
+      "url": "https://www.threads.com/@longevity.kr"
+    },
+    {
       "id": "tiktok",
       "name": "틱톡",
       "description": "짧은 영상으로 따라 하는 루틴",

@@ -355,7 +355,7 @@
   const identity = JSON.parse(schema.textContent);
   const channelStyle = {
     daangn: ['daangn', 'peach'], youtube: ['youtube', 'peach'],
-    instagram: ['instagram', 'lavender'], tiktok: ['tiktok', 'mint'], x: ['twitter', 'butter']
+    instagram: ['instagram', 'lavender'], threads: ['threads', 'peach'], tiktok: ['tiktok', 'mint'], x: ['twitter', 'butter']
   };
   function cafeURL(value) {
     if (secureURL(value)) list('[data-cafe]').forEach(node => { node.href = value; });

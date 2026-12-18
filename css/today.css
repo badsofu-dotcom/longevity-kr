@@ -367,10 +367,10 @@
   .compact-day .guide .heading { margin-bottom: 12px; }
   /* 하단 탭에 마지막 채널이 가려지지 않도록 사용 가능 높이에 맞춰요. */
   .channels { min-height: calc(var(--room) - var(--header) - var(--tab-height) - var(--s2) - var(--s6)); }
-  .channel-grid { gap: clamp(8px, (var(--room) - 555px) * .065, 16px); }
-  .channel:not(.featured) { padding-block: clamp(5px, (var(--room) - 570px) * .055, 16px); }
+  .channel-grid { gap: clamp(6px, (var(--room) - 600px) * .04, 12px); }
+  .channel:not(.featured) { padding-block: clamp(4px, (var(--room) - 600px) * .04, 12px); }
   .channel.featured {
-    min-height: clamp(106px, var(--room) - 548px, 192px);
+    min-height: clamp(104px, var(--room) - 580px, 176px);
     justify-content: center;
     padding: clamp(12px, var(--room) - 680px, 24px) 16px;
     gap: 6px;
