@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><!--policy--><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; img-src 'self' data:; font-src 'self'; script-src 'sha384-Po2adlQKDHwflSNVRkx8GpBVMJjJUnVK2ljJ1/1Awy/mRTbHTMQpbr7cWUT9UDLW'; script-src-attr 'none'; style-src 'self' 'sha384-wTmOwqWs+CAH7SmRmfyb/2MJ4Hc9SvC/zJm5aL2ox/xONDoinJ187GAtK0wsdLY5'; connect-src https://axruwtkieadlxxxbqhab.supabase.co/rest/v1/rpc/ll_report; media-src 'none'; upgrade-insecure-requests"><!--endpolicy--><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <title>방문 통계 | 역노화연구소</title><link rel="icon" href="../assets/dna.svg">
 <style>
 @font-face{font-family:LL;src:url(../assets/dna.woff2);font-weight:100 900}
@@ -12,7 +12,7 @@ summary{cursor:pointer;margin-top:18px}code{display:block;overflow-wrap:anywhere
 @media(max-width:780px){.grid{grid-template-columns:1fr;gap:10px}.metrics{grid-template-columns:1fr 1fr}.group{gap:6px}button,select{font-size:14px;padding:10px 12px}header{height:70px}form{margin-top:8vh}}
 </style></head><body>
 <header><div><img src="../assets/dna.svg" alt="">역노화연구소</div><button hidden id="logout">로그아웃</button></header>
-<form><label for="token">LONGEVITY LAB　/　ADMIN</label><h1>방문 통계</h1><p>관리자 키를 입력해 주세요. 이 탭에서만 유지돼요.</p>
+<form hidden><label for="token">LONGEVITY LAB　/　ADMIN</label><h1>방문 통계</h1><p>관리자 키를 입력해 주세요. 15분 동안 사용하지 않으면 자동으로 잠겨요.</p>
 <input type="password" id="token" required autocomplete="off" placeholder="관리자 키"><button>통계 보기</button>
 <details><summary>처음 접속하시나요?</summary><p>프로젝트 관리자 계정으로 <a href="https://supabase.com/dashboard/project/axruwtkieadlxxxbqhab/sql/new" target="_blank" rel="noopener noreferrer">Supabase SQL Editor</a>를 열고 아래 문장을 실행해 주세요. 결과의 access_key를 복사해 입력하세요.</p><code>select access_key from ll_metrics.owner_key;</code></details></form>
 <p role="alert" id="error"></p>
@@ -24,4 +24,4 @@ summary{cursor:pointer;margin-top:18px}code{display:block;overflow-wrap:anywhere
 <div class="grid"><article><h2>장면별 도달</h2><p>전체 접속 중 해당 장면을 본 비율</p><div id="reach"></div></article><article><h2>클릭 순위</h2><p>같은 버튼을 여러 번 누른 경우도 포함해요.</p><div id="clicks"></div></article></div>
 <article><h2>날짜별 상세</h2><table><thead><tr><th>날짜</th><th>브라우저</th><th>접속</th><th>평균 체류</th></tr></thead><tbody></tbody></table></article>
 <p>한국 시간 기준 · 브라우저별 임의 식별자(30일)를 중복 제거해 계산해요. 기기를 바꾸거나 저장 데이터를 지우면 다시 집계될 수 있어요. 새로고침도 접속 1회로 세며, 체류 시간은 입장 전을 포함해 탭이 보인 시간이에요. 모바일은 화면 너비 768px 이하 기준이에요. 통계를 거부하거나 전송이 차단된 방문은 제외돼요.</p>
-</main><script src="admin.js?v=1"></script></body></html>
+</main><script src="admin.js?v=Po2adlQKDHwflSNV" integrity="sha384-Po2adlQKDHwflSNVRkx8GpBVMJjJUnVK2ljJ1/1Awy/mRTbHTMQpbr7cWUT9UDLW" crossorigin="anonymous"></script></body></html>

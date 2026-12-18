@@ -1,5 +1,12 @@
 # 역노화연구소 | longevity.kr
 
+## 배포 전 보호 설정
+
+HTML, CSS, JavaScript 변경 후 저장소 루트에서 `node .github/protect.cjs` 실행 후 `node .github/protect.cjs --check`로 검증하세요. 갱신된 HTML과 자산을 함께 커밋해야 합니다. 별도의 런타임 빌드는 없습니다. 저장소의 줄바꿈은 LF로 유지하세요.
+
+- CSP와 SHA-384 무결성 검사는 페이지별로 생성됩니다. 새 외부 서비스는 필요한 페이지의 통신 허용 목록만 수정하세요. 관리자 화면은 15분간 사용하지 않으면 잠깁니다.
+- 관리자 키와 비공개 자격 증명은 공개 저장소에 저장하지 않습니다. 보안 정책 참고: https://github.com/OWASP/CheatSheetSeries/blob/master/cheatsheets/Content_Security_Policy_Cheat_Sheet.md
+
 현재 운영 버전은 DNA in Motion입니다. GitHub Pages에서 main 브랜치의 루트를 사용하며 CNAME과 .nojekyll을 유지해 주세요.
 
 - index.html, css/dna.css, js/dna.js와 assets/dna* 파일이 3D 사이트를 구성합니다. 별도 빌드 없이 정적 서버에서 실행합니다.
