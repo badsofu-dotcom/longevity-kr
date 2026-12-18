@@ -365,6 +365,23 @@
   .compact-day .guide .lesson-toggle img { padding-top: 8px; }
   .compact-day .guide .lesson-label { min-height: 52px; padding-block: 8px; }
   .compact-day .guide .heading { margin-bottom: 12px; }
+  /* 하단 탭에 마지막 채널이 가려지지 않도록 사용 가능 높이에 맞춰요. */
+  .channels { min-height: calc(var(--room) - var(--header) - var(--tab-height) - var(--s2) - var(--s6)); }
+  .channel-grid { gap: clamp(8px, (var(--room) - 555px) * .065, 16px); }
+  .channel:not(.featured) { padding-block: clamp(5px, (var(--room) - 570px) * .055, 16px); }
+  .channel.featured {
+    min-height: clamp(106px, var(--room) - 548px, 192px);
+    justify-content: center;
+    padding: clamp(12px, var(--room) - 680px, 24px) 16px;
+    gap: 6px;
+  }
+  .channel.featured .out { top: 14px; right: 16px; }
+  .channel.featured .peeking { max-width: clamp(92px, var(--room) - 556px, 144px); }
+  .channel.featured .icon-disc { display: none; }
+  .channels .heading { margin-bottom: clamp(12px, var(--room) - 660px, 24px); }
+  .compact-day .channel:not(.featured) { padding-block: clamp(2px, (var(--room) - 520px) * .075, 8px); }
+  .compact-day .channel:not(.featured) p { line-height: 1.35; }
+  .compact-day .channel:not(.featured) h3 { line-height: 1.2; }
   .hero-actions .pill { flex: 1 1 0; gap: var(--s-half); padding-inline: var(--s-half); max-width: 214px; }
   .hero-actions .secondary { box-shadow: var(--shadow); }
   #go-routine .icon { transform: rotate(180deg); }

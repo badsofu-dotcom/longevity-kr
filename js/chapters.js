@@ -71,7 +71,9 @@
       const prev = result[result.length - 1];
       const gap = target - prev;
       const usable = Math.max(220, room - (phone.matches && prev >= news && prev < channels ? 60 : 0));
-      const count = (phone.matches && target === news) || gap <= usable + 80 ? 1 : Math.ceil(gap / usable);
+      // 채널 묶음은 X까지 한 장으로 보여 주고 바로 연구소 소개로 이어져요.
+      const single = phone.matches && (target === news || prev === channels);
+      const count = single || gap <= usable + 80 ? 1 : Math.ceil(gap / usable);
       for (let i = 1; i < count; i++) {
         const mid = Math.round(prev + gap * i / count);
         const mark = landmarks.filter(y => Math.abs(y - mid) < gap / count * .35)
