@@ -1,0 +1,27 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>방문 통계 | 역노화연구소</title><link rel="icon" href="../assets/dna.svg">
+<style>
+@font-face{font-family:LL;src:url(../assets/dna.woff2);font-weight:100 900}
+*{box-sizing:border-box}body{margin:auto;max-width:1140px;padding:0 5vw 56px;font:16px LL,sans-serif;letter-spacing:-.03em;background:#f3f5fb;color:#141828}
+header,.row,.group{display:flex;align-items:center;justify-content:space-between;gap:12px}header{height:84px;border-bottom:1px solid #dae0ef;font-weight:740;font-size:19px}
+img{vertical-align:middle;margin-right:7px}small,p,summary{color:#606882;font-size:14px;line-height:1.6}button,input,select{font:inherit;border:1px solid #d6dbea;padding:12px 16px;border-radius:14px;background:white;color:inherit;cursor:pointer}
+form,article{background:white;padding:clamp(20px,3vw,34px);border-radius:24px}form{max-width:450px;margin:12vh auto 0}h1{font-size:clamp(29px,4vw,42px);letter-spacing:-.055em;margin:14px 0}h2{font-size:19px;margin:0 0 16px}input,form button{width:100%;height:52px;margin-top:12px}input{cursor:text}form button,#refresh{background:#273dff;color:white;border:none}
+summary{cursor:pointer;margin-top:18px}code{display:block;overflow-wrap:anywhere;background:#f0f3ff;padding:14px;user-select:all;font-size:13px}a,label{color:#263aff;font-size:14px}#error{text-align:center;color:#ab3542}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}b{display:block;font-size:clamp(24px,3vw,34px);margin-top:10px;letter-spacing:-.055em}.top{margin:28px 0;flex-wrap:wrap}
+.bar{height:7px;background:#edf0f7;border-radius:8px;margin:8px 0 21px}.fill{height:100%;background:#3047ff;border-radius:8px}#trend{display:flex;align-items:end;height:175px;gap:1%;margin-top:28px}.col{flex:1;text-align:center;min-width:0;font-size:12px;color:#59617d}.col div{width:100%;max-width:80px;border-radius:6px 6px 0 0;background:#354aff;margin:6px auto}.col:hover div{background:#8264ff}table{border-collapse:collapse;width:100%;font-size:14px;text-align:right}td,th{padding:12px 0;border-bottom:1px solid #edf0f7}th:first-child,td:first-child{text-align:left}
+@media(max-width:780px){.grid{grid-template-columns:1fr;gap:10px}.metrics{grid-template-columns:1fr 1fr}.group{gap:6px}button,select{font-size:14px;padding:10px 12px}header{height:70px}form{margin-top:8vh}}
+</style></head><body>
+<header><div><img src="../assets/dna.svg" alt="">역노화연구소</div><button hidden id="logout">로그아웃</button></header>
+<form><label for="token">LONGEVITY LAB　/　ADMIN</label><h1>방문 통계</h1><p>관리자 키를 입력해 주세요. 이 탭에서만 유지돼요.</p>
+<input type="password" id="token" required autocomplete="off" placeholder="관리자 키"><button>통계 보기</button>
+<details><summary>처음 접속하시나요?</summary><p>프로젝트 관리자 계정으로 <a href="https://supabase.com/dashboard/project/axruwtkieadlxxxbqhab/sql/new" target="_blank" rel="noopener noreferrer">Supabase SQL Editor</a>를 열고 아래 문장을 실행해 주세요. 결과의 access_key를 복사해 입력하세요.</p><code>select access_key from ll_metrics.owner_key;</code></details></form>
+<p role="alert" id="error"></p>
+<main hidden>
+<div class="row top"><h1>방문 통계</h1><div class="group"><select id="range" aria-label="기간"><option value="1">오늘</option><option value="7" selected>최근 7일</option><option value="30">최근 30일</option></select><button id="refresh">새로고침</button></div></div>
+<small id="stamp"></small>
+<div class="grid metrics"><article>방문 브라우저<b id="people"></b></article><article>접속 횟수<b id="visits"></b></article><article>평균 체류<b id="duration"></b></article><article>모바일 화면<b id="mobile"></b></article></div>
+<article><h2>일별 방문 브라우저</h2><div id="trend"></div></article>
+<div class="grid"><article><h2>장면별 도달</h2><p>전체 접속 중 해당 장면을 본 비율</p><div id="reach"></div></article><article><h2>클릭 순위</h2><p>같은 버튼을 여러 번 누른 경우도 포함해요.</p><div id="clicks"></div></article></div>
+<article><h2>날짜별 상세</h2><table><thead><tr><th>날짜</th><th>브라우저</th><th>접속</th><th>평균 체류</th></tr></thead><tbody></tbody></table></article>
+<p>한국 시간 기준 · 브라우저별 임의 식별자(30일)를 중복 제거해 계산해요. 기기를 바꾸거나 저장 데이터를 지우면 다시 집계될 수 있어요. 새로고침도 접속 1회로 세며, 체류 시간은 입장 전을 포함해 탭이 보인 시간이에요. 모바일은 화면 너비 768px 이하 기준이에요. 통계를 거부하거나 전송이 차단된 방문은 제외돼요.</p>
+</main><script src="admin.js?v=1"></script></body></html>

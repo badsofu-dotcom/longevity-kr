@@ -4,7 +4,9 @@
 
 - index.html, css/dna.css, js/dna.js와 assets/dna* 파일이 3D 사이트를 구성합니다. 별도 빌드 없이 정적 서버에서 실행합니다.
 - 커뮤니티 주소와 이메일은 data/links.json에서 읽습니다. 연구 자료는 배포 시점의 data/news.json이 js/dna.js에 포함돼 있어 변경 시 다시 번들링해야 합니다.
-- 위아래 스크롤은 장면 전환, 좌우 드래그는 회전, 흩어보기는 구체의 분산과 재결합입니다.
+- ENTER로 입장하고 음파 버튼으로 소리를 전환합니다. 위아래 스크롤은 장면 전환, 좌우 드래그는 회전, 구체 터치는 분산과 재결합입니다.
+- 'Meanwhile' by Scott Buckley · https://www.scottbuckley.com.au/library/meanwhile/ · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ (MP3 재압축, 페이드인 및 반복 재생).
+- /admin/은 집계 전용입니다. 관리자 키는 저장소나 URL에 넣지 마세요. 분실·유출 시 Supabase SQL Editor에서 update ll_metrics.owner_key set access_key = default; 로 교체합니다. 통계는 운영 도메인에서만 전송합니다.
 - 공개 코드: https://github.com/lusionltd/WebGL-Scroll-Sync 및 https://github.com/canxerian/lusion-reverse-engineered . 라이선스는 assets/dna-licenses.txt에 있습니다.
 
 <details><summary>이전 버전 운영 문서 (현재 버전에는 적용되지 않음)</summary>
