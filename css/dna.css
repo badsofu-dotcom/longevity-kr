@@ -33,10 +33,10 @@ section{position:absolute;transform:translateY(-42%);opacity:0;visibility:hidden
 section.live{opacity:1;visibility:visible;transform:translateY(-50%)}
 small{font:600 12px LL;letter-spacing:.135em;gap:12px}
 small:before{content:"";width:11px;height:11px;background:var(--accent);border-radius:50%}
-h1{font-size:min(10.6vw,17.7vh);letter-spacing:-.093em;line-height:.87;margin:.21em 0 .31em -.045em;font-weight:590}
+:is(h1,.display){font-size:min(10.6vw,17.7vh);letter-spacing:-.093em;line-height:.87;margin:.21em 0 .31em -.045em;font-weight:590}
 h2{font-size:clamp(23px,2.25vw,42px);letter-spacing:-.06em;margin:0 0 10px;font-weight:680}
 p{font-size:clamp(16px,1.35vw,23px);line-height:1.58;word-break:keep-all;max-width:21em;margin:0;color:#454853}
-section button{border-bottom:1px solid;min-height:44px;margin-top:2.6vh;font-weight:600}
+section :is(button,a){display:flex;align-items:center;width:fit-content;border-bottom:1px solid;min-height:44px;margin-top:2.6vh;font-weight:600}
 footer{justify-content:flex-end;bottom:calc(env(safe-area-inset-bottom) + 4.7vh);font-weight:550}
 #count{font:500 14px LL;gap:14px;color:#565d75;background:#f5f6ffda;padding:12px 18px;border-radius:32px}
 output{color:black}
@@ -60,14 +60,14 @@ header{top:calc(env(safe-area-inset-top) + 2.2dvh)}nav{display:none}
 main{top:calc(env(safe-area-inset-top) + 12.5dvh);left:6vw;width:89vw}
 section{transform:translateY(20px)}section.live{transform:none}
 small{font-size:10px;gap:7px}small:before{width:8px;height:8px}
-h1{font-size:min(19vw,8.65dvh);margin:.21em 0 .29em -.045em}
+:is(h1,.display){font-size:min(19vw,8.65dvh);margin:.21em 0 .29em -.045em}
 h2{font-size:min(6.3vw,3.15dvh);margin-bottom:6px}
 p{font-size:clamp(13px,1.85dvh,18px);max-width:21em;line-height:1.42}
-section button{margin-top:.8vh;font-size:14px;min-height:34px}
+section :is(button,a){margin-top:.8vh;font-size:14px;min-height:34px}
 footer{bottom:calc(env(safe-area-inset-bottom) + 2.8dvh)}
 #count{gap:6px;font-size:12px;padding:10px}#count div{width:9vw}
 }
-@media(max-height:500px) and (orientation:landscape){header{top:2vh}footer{bottom:2vh}#logo{font-size:16px}#menu{height:35px;font-size:13px}small{font-size:9px}h2{font-size:17px;margin:4px 0}p{font-size:12px}section button{margin:0;min-height:30px;font-size:13px}h1{font-size:14vh}}
+@media(max-height:500px) and (orientation:landscape){header{top:2vh}footer{bottom:2vh}#logo{font-size:16px}#menu{height:35px;font-size:13px}small{font-size:9px}h2{font-size:17px;margin:4px 0}p{font-size:12px}section button{margin:0;min-height:30px;font-size:13px}:is(h1,.display){font-size:14vh}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 #wave{width:46px;height:46px;justify-content:center;gap:2.5px;border-radius:50%;background:#ffffffce}
 #wave i{background:currentColor;width:2px;height:4px;border-radius:3px}
@@ -89,8 +89,10 @@ footer{bottom:calc(env(safe-area-inset-bottom) + 2.8dvh)}
 .deck footer{bottom:calc(var(--view-bottom) + env(safe-area-inset-bottom) + var(--pad))}
 @media(max-aspect-ratio:1/1){
  .deck main{top:calc(var(--view-top) + env(safe-area-inset-top) + max(72px,12.5 * var(--unit)))}
- .deck h1{font-size:min(19vw,calc(8.65 * var(--unit)))}
+ .deck :is(h1,.display){font-size:min(19vw,calc(8.65 * var(--unit)))}
  .deck h2{font-size:min(6.3vw,calc(3.15 * var(--unit)))}
  .deck p{font-size:clamp(13px,calc(1.85 * var(--unit)),18px)}
  .deck header,.deck footer{left:5vw;right:5vw}
 }
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
