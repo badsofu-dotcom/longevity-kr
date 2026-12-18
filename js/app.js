@@ -5,7 +5,6 @@
   const list = selector => Array.from(document.querySelectorAll(selector));
   const phone = matchMedia('(max-width: 719px)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const store = window.labStore;
   const tokens = getComputedStyle(root);
   const token = name => tokens.getPropertyValue('--' + name).trim();
   const ms = name => parseFloat(token(name));
@@ -238,17 +237,26 @@
   });
   mediaChange(reduced, () => { if (active && active.closing) closeReader(true); });
 
-  // 글자 크기, 내비게이션, 화면 아래의 카페 버튼
+  // 내비게이션, 화면 아래의 카페 버튼
   const header = find('#header');
   const menu = find('#menu-toggle');
-  const size = find('#size-toggle');
   const anchors = list('#nav a');
   const destinations = anchors.map(anchor => find(anchor.hash));
   const tabs = list('.tabs .tab');
   const tabBar = find('.tabs');
+  const introCopy = find('.hero-copy'), guideSection = find('#guide');
+  function matchGuideAnchor() {
+    const pageTop = el => {
+      let y = 0;
+      while (el) { y += el.offsetTop; el = el.offsetParent; }
+      return y;
+    };
+    guideSection.style.scrollMarginTop = phone.matches ? (pageTop(guideSection) - pageTop(introCopy)) + 'px' : '';
+  }
   function fitDay() {
     const inset = parseFloat(getComputedStyle(header).paddingTop) + parseFloat(getComputedStyle(tabBar).paddingBottom);
     root.classList.toggle('compact-day', phone.matches && innerHeight - inset < 634);
+    matchGuideAnchor();
     queueHeader();
   }
   const heroCafe = find('#hero-cafe');
@@ -299,21 +307,6 @@
     menu.querySelector('use').setAttribute('href', opened ? '#i-x' : '#i-menu');
     if (focus) (opened ? anchors[0] : menu).focus({ preventScroll: true });
   }
-  function setSize(large) {
-    root.dataset.text = large ? 'large' : 'normal';
-    size.setAttribute('aria-pressed', String(large));
-    const label = large ? '기본 크기' : '글자 크게';
-    size.setAttribute('aria-label', label);
-    size.title = label;
-    find('#size-label').textContent = label;
-    size.querySelector('use').setAttribute('href', large ? '#i-minus' : '#i-plus');
-    queueHeader();
-  }
-  size.addEventListener('click', () => {
-    setSize(root.dataset.text !== 'large');
-    store.write('text', root.dataset.text);
-  });
-  setSize(root.dataset.text === 'large');
   updateHeader();
   menu.addEventListener('click', e => setMenu(!header.classList.contains('expanded'), e.detail === 0));
   document.addEventListener('click', e => {
@@ -336,12 +329,11 @@
     const bars = new ResizeObserver(fitDay);
     bars.observe(header, { box: 'border-box' });
     bars.observe(tabBar, { box: 'border-box' });
+    bars.observe(introCopy);
+    bars.observe(find('.hero-actions'));
   }
   fitDay();
   window.addEventListener('pageshow', queueHeader);
-  window.addEventListener('storage', e => {
-    if (e.key === store.prefix + 'text' || !e.key) setSize(store.read('text') === 'large');
-  });
   window.addEventListener('load', queueHeader, { once: true });
   if ('ResizeObserver' in window) new ResizeObserver(queueHeader).observe(site);
   if ('IntersectionObserver' in window && !reduced.matches) {

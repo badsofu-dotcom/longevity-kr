@@ -1,4 +1,4 @@
-/* 렌더링 전에 글자 크기를 복원해요. 저장소를 막는 앱 안에서도 현재 화면은 사용할 수 있어요. */
+/* 저장소를 막는 앱 안에서도 현재 화면은 사용할 수 있어요. */
 (() => {
   'use strict';
   const prefix = 'longevity.kr:v1:';
@@ -34,5 +34,4 @@
     }
   };
   window.labStore = store;
-  if (store.read('text') === 'large') document.documentElement.dataset.text = 'large';
 })();

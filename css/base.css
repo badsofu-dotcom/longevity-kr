@@ -124,7 +124,6 @@
   --font-body: "Sprout Text", "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
   --font-display: var(--font-body);
   --size-body: 100%;
-  --size-large: 118.75%;
   --txt-xs: .8125rem;
   --txt-sm: .875rem;
   --txt-ui: .9375rem;
@@ -197,7 +196,6 @@
     --tiles-h: calc(var(--task-h) * 2 + var(--s1h));
     --stage-h: clamp(100px, var(--fold) - var(--progress-h) - var(--tiles-h) - var(--scene-top) - var(--scene-bottom) - var(--stage-gap) - var(--bubble), 242px);
   }
-  html[data-text="large"] { --task-subtext: var(--txt-xs); }
 }
 @media (max-width: 374px) {
   :root {
@@ -273,7 +271,6 @@ html {
   scroll-padding-block: var(--scroll-offset) var(--mobile-offset);
   background: var(--page);
 }
-html[data-text="large"] { font-size: var(--size-large); }
 body {
   min-height: 100vh;
   min-height: 100dvh;

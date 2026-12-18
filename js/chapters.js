@@ -51,8 +51,8 @@
       return Math.round(y);
     }
     const stops = [0];
-    if (phone.matches) stops.push(top('.hero-copy'));
-    if (!phone.matches || top('#news') - top('.hero-copy') > room + 48) stops.push(top('#guide'));
+    // 소개와 가이드는 모바일에서 하나의 장면. 높이가 달라져도 다시 나누지 않아요.
+    stops.push(top(phone.matches ? '.hero-copy' : '#guide'));
     stops.push(top('#news'));
     const second = '#news-grid .news-card:nth-child(2)';
     if (phone.matches && find(second) && top(second) - top('#news') > 200) stops.push(top(second));
@@ -71,7 +71,7 @@
       const prev = result[result.length - 1];
       const gap = target - prev;
       const usable = Math.max(220, room - (phone.matches && prev >= news && prev < channels ? 60 : 0));
-      const count = gap <= usable + 80 ? 1 : Math.ceil(gap / usable);
+      const count = (phone.matches && target === news) || gap <= usable + 80 ? 1 : Math.ceil(gap / usable);
       for (let i = 1; i < count; i++) {
         const mid = Math.round(prev + gap * i / count);
         const mark = landmarks.filter(y => Math.abs(y - mid) < gap / count * .35)

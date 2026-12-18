@@ -355,6 +355,16 @@
   .hero-copy { grid-area: 4 / 1; padding: var(--s4) var(--gutter) 0; }
   .hero-lead { color: var(--muted); max-width: 18em; margin-inline: auto; text-wrap: balance; }
   .hero-actions { grid-area: 5 / 1; padding: var(--s3) var(--gutter) 0; }
+  /* 소개 문구와 입문 카드를 한 장에 배치하고 탭바 위에 페이지 표시를 남겨요. */
+  .hero-copy { padding-top: clamp(8px, var(--room) - 678px, 32px); }
+  .hero-actions { padding-top: clamp(12px, var(--room) - 680px, 24px); }
+  .guide { margin-top: clamp(20px, var(--room) - 654px, 64px); }
+  .news { margin-top: max(var(--section), calc(var(--room) - 712px)); }
+  .compact-day .news { margin-top: 96px; }
+  .guide .lesson-toggle img { max-height: clamp(72px, var(--room) - 530px, 168px); }
+  .compact-day .guide .lesson-toggle img { padding-top: 8px; }
+  .compact-day .guide .lesson-label { min-height: 52px; padding-block: 8px; }
+  .compact-day .guide .heading { margin-bottom: 12px; }
   .hero-actions .pill { flex: 1 1 0; gap: var(--s-half); padding-inline: var(--s-half); max-width: 214px; }
   .hero-actions .secondary { box-shadow: var(--shadow); }
   #go-routine .icon { transform: rotate(180deg); }
@@ -403,16 +413,13 @@
   }
   .docked.visible { transform: translateY(0); opacity: 1; pointer-events: auto; }
   .docked a { padding-inline: var(--s2); min-height: var(--hit); width: min(100%, 436px); font-size: var(--txt-base); }
-  html[data-text="large"] .hero-actions { flex-wrap: wrap; }
-  html[data-text="large"] .hero-actions .pill { flex-basis: 10em; max-width: calc(var(--s18)*2); }
-  html[data-text="large"] .routine-heading { flex-wrap: wrap; }
 }
 @media (max-width: 359px) {
   .day-switch { gap: var(--s-half); }
   .tasks { gap: var(--s1); }
   .routine-heading h2 { gap: var(--s1); }
-  .hero-actions, html[data-text="large"] .hero-actions { flex-direction: column; }
-  .hero-actions .pill, html[data-text="large"] .hero-actions .pill { max-width: 100%; width: 100%; flex: none; }
+  .hero-actions { flex-direction: column; }
+  .hero-actions .pill { max-width: 100%; width: 100%; flex: none; }
   .task-copy span { font-size: var(--txt-xs); }
   .week { margin-inline: calc(-1 * var(--s3)); }
   .week-preview { padding: var(--s1h); }
@@ -473,10 +480,6 @@
   .tally { font-size: var(--txt-nav); }
   .day-switch { gap: var(--s1h); }
   .week-action { font-size: var(--txt-sm); }
-  html[data-text="large"] .routine-heading { flex-wrap: wrap; }
-  html[data-text="large"] .hero-actions { flex-direction: column; }
-  html[data-text="large"] .hero-actions .pill { width: 100%; }
-  html[data-text="large"] #size-label { display: none; }
 }
 @media (hover: hover) and (pointer: fine) {
   .task:hover:not(:has(:disabled)):not(:active) { transform: translateY(var(--lift)); }
