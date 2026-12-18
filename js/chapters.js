@@ -6,10 +6,36 @@
   const passive = { passive: true };
   let start = null, timer, touching = false;
   let lastY = scrollY;
+  let frame = 0, speed = 0, sampleTime = 0;
+  function interrupt() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+  }
+  // 자동 정렬 구간만 감쇠 스프링으로 이어 주고 새 입력이 오면 즉시 제어권을 돌려줘요.
+  function align(goal) {
+    interrupt();
+    let previous = performance.now(), pos = scrollY;
+    let v = previous - sampleTime < 115 && speed * (goal - pos) > 0
+      ? Math.sign(speed) * Math.min(Math.abs(speed), 1700, Math.abs(goal - pos) * 10) : 0;
+    function step(now) {
+      if (blocked() || touching) { interrupt(); return; }
+      const t = Math.max(0, (now - previous) / 1000);
+      previous = now;
+      const w = 15.5, offset = pos - goal, k = v + w * offset;
+      const decay = Math.exp(-w * t);
+      pos = goal + (offset + k * t) * decay;
+      v = (v - w * k * t) * decay;
+      const done = Math.abs(pos - goal) < .55;
+      window.scrollTo({ top: done ? goal : pos, behavior: 'instant' });
+      frame = done ? 0 : requestAnimationFrame(step);
+    }
+    frame = requestAnimationFrame(step);
+  }
   const blocked = () => reduced.matches || innerHeight < 480 ||
     root.classList.contains('dialog-open') || find('#header').classList.contains('expanded') ||
     (window.visualViewport && visualViewport.scale > 1.01);
   function cancel() {
+    interrupt();
     clearTimeout(timer);
     start = null;
   }
@@ -56,18 +82,19 @@
       // 빠르게 여러 장을 넘긴 경우 이미 지나간 장으로 되돌리지 않아요.
       const near = stops.find(y => (y - scrollY) * dir >= -45);
       if (near != null && Math.abs(near - scrollY) < page * .34)
-        window.scrollTo({ top: near, behavior: 'smooth' });
+        align(near);
       return;
     }
     if (moved < threshold) return;
     if (gap > page + 90 && remaining > page * .64) return;
-    if (Math.abs(remaining) > 2) window.scrollTo({ top: next, behavior: 'smooth' });
+    if (Math.abs(remaining) > 2) align(next);
   }
   function schedule() {
     clearTimeout(timer);
-    if (start !== null && !touching) timer = setTimeout(settle, 110);
+    if (start !== null && !touching) timer = setTimeout(settle, 82);
   }
   window.addEventListener('wheel', e => {
+    interrupt();
     if (e.ctrlKey || Math.abs(e.deltaX) >= Math.abs(e.deltaY) || blocked()) return;
     if (start === null) start = lastY;
     schedule();
@@ -79,6 +106,12 @@
   }, passive);
   window.addEventListener('touchend', () => { touching = false; schedule(); }, passive);
   window.addEventListener('touchcancel', () => { touching = false; cancel(); }, passive);
-  window.addEventListener('scroll', () => { lastY = scrollY; schedule(); }, passive);
-  for (const event of ['keydown', 'click', 'pagehide']) window.addEventListener(event, cancel, true);
+  window.addEventListener('scroll', () => {
+    const now = performance.now();
+    speed = (scrollY - lastY) * 1000 / Math.max(12, now - sampleTime);
+    sampleTime = now;
+    lastY = scrollY;
+    schedule();
+  }, passive);
+  for (const event of ['keydown', 'click', 'pagehide', 'pointerdown']) window.addEventListener(event, cancel, true);
 })();

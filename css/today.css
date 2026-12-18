@@ -510,6 +510,69 @@
 }
 .lost .bunny-stage { margin-block: var(--s3); }
 .lost .bunny-float img { width: 100%; height: 100%; }
+
+/* 입력 즉시 눌리고 손을 뗄 때만 부드럽게 돌아오는 공통 제어부 */
+:root {
+  --spring: cubic-bezier(.2,.84,.24,1);
+  --tracking: -.009em;
+  --tracking-title: -.029em;
+  --tracking-hero: -.04em;
+  --fast: 190ms;
+  --motion: 340ms;
+}
+body { font-optical-sizing: auto; }
+.tap, .lesson-toggle, .channel, .news-card button { touch-action: manipulation; }
+.task, .pill, .tab, .lesson-toggle, .channel, .date-step, .week-action, .icon-button {
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 320ms var(--spring), opacity 150ms ease-out;
+}
+.tap:active:not(:disabled), .lesson-toggle:active, .channel:active, .task:has(input:active:not(:disabled)) {
+  transition-duration: 75ms;
+  transition-timing-function: ease-out;
+  transform: scale(.97);
+}
+.task:has(input:active:not(:disabled)) img { transform: scale(.94); transition-duration: 85ms; }
+.meter > span { transition: transform 360ms var(--spring); }
+.task .check { transition: transform 260ms var(--spring), background-color 140ms; }
+.task input:checked + .check { transform: scale(1.04); }
+.task input:checked + .check svg { transform: scale(1); }
+.task input:checked ~ img { transform: translateY(-3px) rotate(-4deg); }
+.task img { transition-duration: 320ms; }
+@media (max-width: 719px) {
+  .sheet-head { touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
+  .sheet-head:active { cursor: grabbing; }
+  .sheet::before { pointer-events: none; background: #bdc7c3; height: 5px; }
+  .sheet { border-radius: 30px 30px 0 0; }
+  .tabs { isolation: isolate; }
+  .tabs::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    left: var(--s1);
+    top: 4px;
+    height: calc(var(--tab-height) - 8px);
+    width: calc((100% - 2 * var(--s1)) / 5);
+    border-radius: var(--pill);
+    background: #def5eb;
+    transform: translateX(calc(var(--slot,0) * 100%));
+    transition: transform 340ms var(--spring);
+  }
+  .tab[aria-current] .icon { transform: translateY(-1px) scale(1.04); }
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .tabs, .docked {
+      background: rgba(252,254,253,.91);
+      -webkit-backdrop-filter: saturate(145%) blur(20px);
+      backdrop-filter: saturate(145%) blur(20px);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tap:active:not(:disabled), .lesson-toggle:active, .channel:active,
+  .task:has(input:active:not(:disabled)), .task input:checked + .check { transform: none; }
+  .tap:active:not(:disabled) { opacity: .75; }
+  .sheet-head { cursor: default; touch-action: auto; }
+}
 .lost h1 { font-size: var(--txt-h2); margin-inline: var(--s2); }
 .lost p { margin: var(--s1) var(--s3) var(--s3); text-wrap: balance; }
 .lost a { font-size: var(--txt-base); }

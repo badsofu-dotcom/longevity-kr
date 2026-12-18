@@ -65,9 +65,88 @@
   const closeButton = find('#reader-close');
   const site = find('#site');
   let active = null;
+  const grip = find('.sheet-head');
+  // 위치는 px, 속도는 px/s. 잡는 즉시 진행 중인 동작을 이어받아요.
+  let drag = null, raf = 0, y = 0, velocity = 0, height = 1;
+  function paintSheet() {
+    sheet.style.transform = 'translate3d(0,' + y + 'px,0)';
+    veil.style.opacity = Math.max(0, Math.min(1, 1 - y / height));
+  }
+  function resetSheet() {
+    cancelAnimationFrame(raf);
+    drag = null;
+    y = velocity = 0;
+    sheet.style.removeProperty('transform');
+    veil.style.removeProperty('opacity');
+  }
+  function glide(state, closing) {
+    cancelAnimationFrame(raf);
+    drag = null;
+    state.closing = closing;
+    const goal = closing ? height + 2 : 0;
+    let last = performance.now();
+    const frame = now => {
+      if (active !== state) return;
+      let dt = Math.min(.05, Math.max(0, now - last) / 1000);
+      last = now;
+      // 작은 시간 간격으로 나눠 60/120Hz에서 같은 탄성을 유지해요.
+      const w = 2 * Math.PI / .30;
+      const damping = closing ? 1 : .82;
+      while (dt > 0) {
+        const step = Math.min(.004, dt);
+        velocity += ((goal - y) * w * w - 2 * damping * w * velocity) * step;
+        y += velocity * step;
+        dt -= step;
+      }
+      paintSheet();
+      if (Math.abs(goal - y) > .45 || Math.abs(velocity) > 8) raf = requestAnimationFrame(frame);
+      else if (closing) finishClose(state);
+      else resetSheet();
+    };
+    raf = requestAnimationFrame(frame);
+  }
+  grip.addEventListener('pointerdown', e => {
+    if (!active || !active.fluid || !e.isPrimary || e.button !== 0 || e.target.closest('button')) return;
+    cancelAnimationFrame(raf);
+    active.closing = false;
+    height = sheet.offsetHeight;
+    grip.setPointerCapture(e.pointerId);
+    drag = { id: e.pointerId, offset: e.clientY - y, samples: [[e.timeStamp, y]] };
+    velocity = 0;
+  });
+  grip.addEventListener('pointermove', e => {
+    if (!drag || drag.id !== e.pointerId) return;
+    const raw = e.clientY - drag.offset;
+    y = raw >= 0 ? raw : raw / (1 + Math.abs(raw) / 48);
+    drag.samples.push([e.timeStamp, y]);
+    while (drag.samples.length > 2 && e.timeStamp - drag.samples[0][0] > 85) drag.samples.shift();
+    paintSheet();
+  });
+  function release(e) {
+    if (!drag || drag.id !== e.pointerId) return;
+    const samples = drag.samples;
+    if (e.type === 'pointerup' && y >= 0) {
+      y = Math.max(0, e.clientY - drag.offset);
+      paintSheet();
+    }
+    const [t, first] = samples[0];
+    const recent = e.timeStamp - samples[samples.length - 1][0] < 70;
+    velocity = recent ? Math.max(-2800, Math.min(2800, (y - first) * 1000 / Math.max(12, e.timeStamp - t))) : 0;
+    const dismiss = e.type === 'pointerup' && y > 8 && y + velocity * .24 > height * .42;
+    glide(active, dismiss);
+  }
+  ['pointerup','pointercancel','lostpointercapture'].forEach(type => grip.addEventListener(type, release));
+  mediaChange(phone, () => { if (active) closeReader(true); });
+  mediaChange(reduced, () => {
+    if (active && active.fluid) {
+      if (active.closing) closeReader(true);
+      else { resetSheet(); active.fluid = false; }
+    }
+  });
   const readerMotion = () => phone.matches ? 'translateY(100%)' : 'translateY(16px) scale(.97)';
   function finishClose(state) {
     if (active !== state) return;
+    resetSheet();
     active = null;
     if (typeof reader.close === 'function' && reader.open) reader.close();
     else reader.removeAttribute('open');
@@ -89,6 +168,11 @@
       return;
     }
     if (state.closing) return;
+    if (state.fluid) {
+      height = sheet.offsetHeight;
+      glide(state, true);
+      return;
+    }
     state.closing = true;
     const pose = getComputedStyle(sheet).transform;
     const alpha = getComputedStyle(sheet).opacity;
@@ -117,6 +201,17 @@
     }
     area.scrollTop = 0;
     closeButton.focus({ preventScroll: true });
+    if (phone.matches && !reduced.matches && grip.setPointerCapture) {
+      active.fluid = true;
+      height = sheet.offsetHeight;
+      y = height;
+      paintSheet();
+      glide(active, false);
+      return;
+    }
+    const source = opener.getBoundingClientRect(), box = sheet.getBoundingClientRect();
+    sheet.style.transformOrigin = Math.min(box.width, Math.max(0, source.left + source.width / 2 - box.left)) +
+      'px ' + Math.min(box.height, Math.max(0, source.top + source.height / 2 - box.top)) + 'px';
     active.effects = [
       motion(veil, [{ opacity: 0 }, { opacity: 1 }]),
       motion(sheet, [{ transform: readerMotion(), opacity: 0 }, { transform: 'none', opacity: 1 }])
@@ -181,6 +276,9 @@
     const intro = phone.matches && find('.hero-copy').getBoundingClientRect().top <= headerEnd + 24;
     const tab = !scrollY || current < 0 ? '#top' :
       intro && anchors[current].hash === '#routine' ? '#guide' : anchors[current].hash;
+    const selectedTab = tab === '#about' ? '#channels' : tab;
+    const slot = String(Math.max(0, tabs.findIndex(a => a.hash === selectedTab)));
+    if (tabBar.style.getPropertyValue('--slot') !== slot) tabBar.style.setProperty('--slot', slot);
     tabs.forEach(a => {
       if (a.hash === tab || (a.hash === '#channels' && tab === '#about')) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
