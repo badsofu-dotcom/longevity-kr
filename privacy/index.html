@@ -1,0 +1,19 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>방문 통계 설정 | 역노화연구소</title>
+<style>@font-face{font-family:LL;src:url(../assets/dna.woff2)}body{background:#eff1ff;color:#15161a;font:16px/1.65 LL,sans-serif;max-width:480px;margin:10vh auto;padding:24px;word-break:keep-all}a{color:#243aff}button{font:inherit;border:0;border-radius:32px;background:#243aff;color:white;padding:10px 20px;cursor:pointer}h1{letter-spacing:-.055em}</style>
+<a href="../">역노화연구소</a><h1>방문 통계 설정</h1>
+<p>사이트 개선을 위해 임의의 브라우저 식별자(30일), 방문 시각, 화면 크기 구분, 탭이 보인 시간과 클릭 항목을 Supabase 서울 리전에 기록해요. 31일이 지난 기록은 정리 시 삭제해요.</p>
+<p>설정은 이 브라우저에만 적용돼요. 이미 열린 페이지는 새로고침해 주세요.</p>
+<button id="toggle" disabled>설정 확인 중</button><p role="status"></p>
+<script>
+const button=document.querySelector('button'),statusLine=document.querySelector('[role=status]')
+function update(change=false){
+ try{
+ if(navigator.globalPrivacyControl||navigator.doNotTrack==='1'){button.textContent='브라우저에서 통계 차단 중';return}
+ if(change){localStorage.llOff=localStorage.llOff==='1'?'0':'1';if(localStorage.llOff==='1')localStorage.removeItem('llVisitor')}
+ const off=localStorage.llOff==='1'
+ button.disabled=false;button.textContent=off?'방문 통계 켜기':'방문 통계 끄기'
+ statusLine.textContent=off?'방문 통계가 꺼져 있어요.':'방문 통계가 켜져 있어요.'
+ }catch{button.disabled=true;button.textContent='브라우저 저장 설정을 확인해 주세요.'}
+ }
+button.onclick=()=>update(true);update()
+</script></html>

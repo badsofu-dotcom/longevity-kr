@@ -79,5 +79,4 @@ footer{bottom:calc(env(safe-area-inset-bottom) + 2.8dvh)}
 }
 @media(max-width:370px){#logo{font-size:15px}#menu{padding:0 10px;gap:8px}}
 @media(prefers-reduced-motion:reduce){#wave i{animation:none!important}}
-#legal{margin-right:auto;font:12px/1.45 LL;color:#4f5570;pointer-events:auto;max-width:56vw;background:#f5f6ffdb;border-radius:12px;padding:5px 10px;overflow-wrap:anywhere}
-#policy{min-height:28px;font-weight:600}#credit a{text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+#credit{margin-top:18px;font:12px/1.6 LL;color:#586072}#credit a{display:inline;border:0;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}#credit a:after{content:none}
