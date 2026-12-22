@@ -207,8 +207,9 @@ section #rGo{margin-top:0}
 #wLabels small em{font-style:normal;font-weight:500;color:#6b6f7c}
 #wLabels b{font-size:22px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 #wLabels b::after{content:"번";font-size:12px;font-weight:600;margin-left:2px}
+#wLabels .l0 b{color:#85767d}
 #wLabels .l1 b{color:#c72f68}
-#wLabels .l2 b{color:#b0697f}
+#wLabels .l2 b{color:#c4607f}
 #bBar :is(.bLab,.bTrack)>:nth-child(1){flex:2.5}
 #bBar :is(.bLab,.bTrack)>:nth-child(2){flex:1}
 #bBar :is(.bLab,.bTrack)>:nth-child(3){flex:6.5}
