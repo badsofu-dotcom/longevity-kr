@@ -79,7 +79,6 @@ footer{bottom:calc(env(safe-area-inset-bottom) + 2.8dvh)}
 }
 @media(max-width:370px){#logo{font-size:15px}#menu{padding:0 10px;gap:8px}}
 @media(prefers-reduced-motion:reduce){#wave i{animation:none!important}}
-#credit{margin-top:18px;font:12px/1.6 LL;color:#586072}#credit a{display:inline;border:0;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}#credit a:after{content:none}
 .deck,.deck body{overflow:hidden;height:100%;scroll-snap-type:none}
 .deck body{position:fixed;inset:0}
 .deck #track{position:fixed;inset:0;overflow:hidden;visibility:hidden}
