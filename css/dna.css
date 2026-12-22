@@ -247,4 +247,6 @@ section #rGo{margin-top:0}
 .read .note{display:none}
 .read+#notes{border-top:0;margin-top:8px}
 
+#connect{color:#253bff;font-weight:700}
+
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
