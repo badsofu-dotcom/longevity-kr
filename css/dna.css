@@ -153,7 +153,7 @@ section #rGo{margin-top:2.2vh}
 #rLayer.go span{opacity:1}
 @media(max-width:700px){#weeks h1,#react :is(h1,.display){font-size:15vw}#wStats{gap:16px}}
 #rLayer[hidden]{display:none}
-.wPick{display:flex;align-items:center;gap:22px;margin-top:1.2vh;pointer-events:auto}
+.wPick{display:flex;align-items:center;gap:22px;margin-top:1.2vh}#wWheel{pointer-events:auto}
 #wWheel{position:relative;width:132px;height:164px;perspective:420px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;outline-offset:4px;-webkit-mask:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
 #wWheel:active{cursor:grabbing}
 #wWheel::before{content:"";position:absolute;left:0;right:0;top:50%;height:40px;margin-top:-20px;border-radius:14px;background:color-mix(in srgb,var(--accent) 12%,transparent)}
@@ -207,9 +207,8 @@ section #rGo{margin-top:0}
 #wLabels small em{font-style:normal;font-weight:500;color:#6b6f7c}
 #wLabels b{font-size:22px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 #wLabels b::after{content:"번";font-size:12px;font-weight:600;margin-left:2px}
-#wLabels .l0 b{color:#15161a80}
-#wLabels .l1 b{color:#3a14c4}
-#wLabels .l2 b{color:#8f6fe6}
+#wLabels .l1 b{color:#c72f68}
+#wLabels .l2 b{color:#b0697f}
 #bBar :is(.bLab,.bTrack)>:nth-child(1){flex:2.5}
 #bBar :is(.bLab,.bTrack)>:nth-child(2){flex:1}
 #bBar :is(.bLab,.bTrack)>:nth-child(3){flex:6.5}
@@ -230,9 +229,7 @@ section #rGo{margin-top:0}
 #rLayer.early{background:#f4f8f6eb;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 #rLayer.early span{opacity:1;color:#d63e29;font-size:clamp(26px,7vw,40px);letter-spacing:-.02em}
 #wSum b{font-weight:700}
-#wSum .s0{color:#15161a99}
-#wSum .s1{color:#3a14c4}
-#wSum .s2{color:#8f6fe6}
+#wSum .s1{color:#c72f68}
 #wLabels #wSum b{font-size:inherit;letter-spacing:0;font-variant-numeric:normal}
 #wLabels #wSum b::after{content:none}
 #notes{display:flex;flex-wrap:wrap;gap:8px;padding:16px 0;border-bottom:1px solid #d3d7e3}
